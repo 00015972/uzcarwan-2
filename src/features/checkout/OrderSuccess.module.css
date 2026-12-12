@@ -1,0 +1,64 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: rgb(27 29 31 / 60%);
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  overflow: hidden;
+  padding: 0 var(--space-6) var(--space-6);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.card::before {
+  content: "";
+  display: block;
+  height: 8px;
+  margin: 0 calc(var(--space-6) * -1) var(--space-8);
+  background: var(--rule);
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.title {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-heavy);
+}
+
+.label {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.number {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-heavy);
+  color: var(--color-accent-ink);
+}
+
+.text {
+  margin-bottom: var(--space-6);
+  color: var(--color-ink-soft);
+}

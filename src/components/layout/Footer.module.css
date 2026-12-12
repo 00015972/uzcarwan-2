@@ -1,0 +1,99 @@
+.footer {
+  margin-top: var(--space-16);
+  background: var(--color-surface-sunken);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+/* The logo's dune, rising out of the page into the footer. */
+.tape {
+  height: 48px;
+  margin-top: -1px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 40C360 0 760 10 1080 35S1380 55 1440 30V60H0Z' fill='%23efe3c4'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat,
+    var(--color-bg);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-8);
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.name {
+  margin-bottom: var(--space-4);
+}
+
+.name img {
+  width: auto;
+  height: 96px;
+}
+
+.text {
+  max-width: 42ch;
+}
+
+.contact {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  color: var(--color-ink);
+}
+
+.phone {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-heavy);
+  color: var(--color-accent);
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+.heading {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-heavy);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.links,
+.terms {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.links a {
+  color: var(--color-accent);
+}
+
+.links a:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+}
+
+.terms li {
+  max-width: 34ch;
+}
+
+.bottom {
+  padding-block: var(--space-5) calc(var(--space-5) + var(--mobile-nav-height) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-border-strong);
+  font-size: var(--text-xs);
+}
+
+@media (min-width: 768px) {
+  /* The store column, then however many optional columns are showing. */
+  .grid {
+    grid-auto-flow: column;
+    grid-template-columns: 1.6fr;
+    grid-auto-columns: 1fr;
+  }
+  .bottom {
+    padding-bottom: var(--space-5);
+  }
+}

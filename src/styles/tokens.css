@@ -1,0 +1,122 @@
+/*
+ * Design tokens: the only place colours, type, spacing, radii and shadows are
+ * defined. Components read them through their own CSS Modules.
+ *
+ * Palette: the UZCARWAN logo ("Karvon" design). A warm sand ground, white
+ * cards, royal blue for actions and headings, caravan gold for bands, rules
+ * and badges. Gold is never used for text on light surfaces (it fails
+ * contrast): text ON gold is navy ink, gold-tinted text uses `--color-gold-ink`.
+ */
+:root {
+  /* Surfaces */
+  --color-bg: #f7f0e1;
+  --color-surface: #ffffff;
+  --color-surface-muted: #fbf7ee;
+  --color-surface-sunken: #efe3c4;
+  /* Product photos are shot on white, so they sit on white. */
+  --color-photo: #ffffff;
+
+  /* Text */
+  --color-ink: #13235e;
+  --color-ink-soft: #24357a;
+  --color-muted: #4a5373;
+  --color-faint: #6a7290;
+
+  /* Lines */
+  --color-border: #eadfc4;
+  --color-border-strong: #d6c69c;
+
+  /* Brand: royal blue for actions and headings */
+  --color-accent: #1a3aa6;
+  --color-accent-hover: #122a7c;
+  --color-accent-ink: #1a3aa6;
+  --color-accent-soft: #e6ebfa;
+  --color-on-accent: #ffffff;
+
+  /* Brand: caravan gold for bands, rules and badges (not for text) */
+  --color-gold: #e0aa1e;
+  --color-gold-hover: #cf9b12;
+  --color-gold-light: #efd27a;
+  --color-gold-tint: #fbf3dc;
+  --color-gold-ink: #6b5a2e;
+  --color-on-gold: #13235e;
+
+  /* Navy chips and selected states (filled with --color-ink) */
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #c9d0ea;
+  --color-accent-on-dark: #efd27a;
+
+  /* States */
+  --color-success: #2b7a46;
+  --color-success-soft: #e3f1e7;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fbe9e8;
+  --color-warning: #8a5300;
+  --color-warning-soft: #fdf0d9;
+
+  /* Type: Montserrat for headings, prices and labels (as in the logo tagline); Inter for reading */
+  --font-display: var(--font-montserrat), "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+  --text-display: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-heavy: 800;
+  --tracking-label: 0.06em;
+
+  /* Spacing (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Shape: soft cards, round swatches */
+  --radius-xs: 4px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  /* Depth */
+  --shadow-sm: 0 1px 2px rgb(19 35 94 / 6%);
+  --shadow-md: 0 8px 22px rgb(19 35 94 / 9%);
+  --shadow-lg: 0 20px 50px rgb(19 35 94 / 18%);
+
+  /* A thin gold rule: section marks, card tops, dividers. */
+  --rule: var(--color-gold);
+
+  /* The logo's dune: two gold waves, used along the bottom of the hero. */
+  --dune: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 70C300 10 620 10 900 55S1300 100 1440 40V120H0Z' fill='%23efd27a'/%3E%3Cpath d='M0 95C380 40 760 60 1040 85S1340 110 1440 80V120H0Z' fill='%23e0aa1e'/%3E%3C/svg%3E");
+
+  /* Layout */
+  --container: 1280px;
+  --gutter: clamp(16px, 3vw, 32px);
+  --header-height: 76px;
+  --mobile-nav-height: 64px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 160ms;
+
+  /* Stacking */
+  --z-header: 50;
+  --z-mobile-nav: 60;
+  --z-dropdown: 70;
+  --z-dialog: 100;
+}

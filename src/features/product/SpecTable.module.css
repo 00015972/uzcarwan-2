@@ -1,0 +1,49 @@
+.table {
+  display: grid;
+  border-top: 2px solid var(--color-ink);
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.label {
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+/* The dotted leader: a flex item ordered between label and value. */
+.row::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  min-width: var(--space-4);
+  border-bottom: 1.5px dotted var(--color-border-strong);
+  transform: translateY(-4px);
+}
+
+.value {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-weight: var(--weight-semibold);
+  text-align: right;
+}
+
+.main {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.note {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  color: var(--color-muted);
+}

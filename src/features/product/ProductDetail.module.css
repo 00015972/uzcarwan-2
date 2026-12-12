@@ -1,0 +1,171 @@
+.detail {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.media {
+  justify-self: center;
+  width: 100%;
+  min-width: 0;
+  max-width: 540px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.titleBlock {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.category {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-accent-ink);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.875rem);
+  font-weight: var(--weight-heavy);
+  line-height: 1.1;
+  color: var(--color-accent);
+}
+
+.sizes {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.sizesLabel {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.sizes ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.size {
+  display: inline-grid;
+  place-items: center;
+  min-width: 72px;
+  height: 44px;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  transition: border-color var(--duration) var(--ease);
+}
+
+.size:hover {
+  border-color: var(--color-ink);
+}
+
+.size[aria-current="page"] {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+}
+
+.sku {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.unavailable {
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+}
+
+/* A gold-tinted card, the calculator's colour across the site. */
+.calcLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-gold-light);
+  border-radius: var(--radius-md);
+  background: var(--color-gold-tint);
+  color: var(--color-ink);
+  transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+
+.calcLink:hover {
+  border-color: var(--color-gold);
+  background: var(--color-gold-light);
+}
+
+.calcLink > svg:first-child {
+  color: var(--color-accent);
+}
+
+.calcLink > span {
+  display: grid;
+  flex: 1;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.calcLink strong {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--color-ink);
+}
+
+.subheading {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+}
+
+.description {
+  max-width: 68ch;
+  color: var(--color-ink-soft);
+  white-space: pre-line;
+}
+
+@media (min-width: 960px) {
+  .detail {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    /* The last row takes the photo's extra height, so the text stays together. */
+    grid-template-rows: auto auto 1fr;
+    gap: 0 var(--space-10);
+    align-items: start;
+  }
+  .media {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-6));
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+  .info,
+  .specs,
+  .about {
+    grid-column: 2;
+  }
+  .specs,
+  .about {
+    margin-top: var(--space-6);
+  }
+}

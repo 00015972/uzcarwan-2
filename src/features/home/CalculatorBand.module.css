@@ -1,0 +1,102 @@
+.section {
+  padding-top: var(--space-12);
+}
+
+/* A white panel on the sand, with a gold dune line along its foot. */
+.band {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-8) var(--space-5) var(--space-12);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.band::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--space-6);
+  background: var(--dune) bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.lead {
+  max-width: 62ch;
+  margin-top: calc(-1 * var(--space-2));
+  margin-bottom: var(--space-6);
+  color: var(--color-muted);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+}
+
+.card:hover {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.icon {
+  color: var(--color-accent);
+}
+
+.title {
+  padding-right: var(--space-8);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-heavy);
+}
+
+.summary {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.example {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--color-border-strong);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  color: var(--color-ink);
+}
+
+.arrow {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
+  color: var(--color-faint);
+  transition: color var(--duration) var(--ease), transform var(--duration) var(--ease);
+}
+
+.card:hover .arrow {
+  color: var(--color-accent);
+  transform: translateX(3px);
+}
+
+@media (min-width: 768px) {
+  .band {
+    padding: var(--space-10) var(--space-10) var(--space-16);
+  }
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

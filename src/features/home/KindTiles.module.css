@@ -1,0 +1,106 @@
+/* Gold, straight on from the hero's dune. */
+.band {
+  padding-block: var(--space-4) var(--space-12);
+  background: var(--color-gold);
+  color: var(--color-on-gold);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  transition: box-shadow var(--duration) var(--ease), transform var(--duration) var(--ease);
+}
+
+.tile:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.photo {
+  position: relative;
+  flex: 0 0 112px;
+  height: 112px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--color-photo);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.photo img {
+  padding: 8%;
+  transition: transform 400ms var(--ease);
+}
+
+.tile:hover .photo img {
+  transform: scale(1.06);
+}
+
+.label {
+  display: grid;
+  flex: 1;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-heavy);
+  line-height: 1.15;
+}
+
+.use {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+}
+
+.arrow {
+  flex-shrink: 0;
+  transition: transform var(--duration) var(--ease);
+}
+
+.tile:hover .arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (min-width: 640px) {
+  .n2,
+  .n3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .n3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .photo {
+    flex-basis: 88px;
+    height: 88px;
+  }
+}
