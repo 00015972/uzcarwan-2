@@ -1,38 +1,39 @@
 .form {
   position: relative;
+  width: 100%;
+}
+
+.field {
+  position: relative;
   display: flex;
   align-items: center;
-  width: 100%;
-  max-width: 620px;
-  /* The input and panel are light, but the header's text colour is for dark. */
-  color: var(--color-ink);
 }
 
 .icon {
   position: absolute;
   left: var(--space-4);
-  color: var(--color-muted);
   pointer-events: none;
 }
 
 .input {
   width: 100%;
-  height: 44px;
-  padding: 0 var(--space-10) 0 calc(var(--space-4) + 28px);
-  border: 1.5px solid var(--color-border-strong);
+  height: 48px;
+  padding: 0 48px;
+  border: 2px solid transparent;
   border-radius: var(--radius-sm);
   background: var(--color-bg);
-  font-size: var(--text-sm);
+  /* 16px: anything smaller makes iOS zoom the page in. */
+  font-size: 1rem;
   transition: border-color var(--duration) var(--ease), background var(--duration) var(--ease);
 }
 
 .input::placeholder {
-  color: var(--color-faint);
+  color: var(--color-muted);
 }
 
 .input:focus {
   outline: none;
-  border-color: var(--color-ink);
+  border-color: var(--color-accent);
   background: var(--color-surface);
 }
 
@@ -42,17 +43,17 @@
 
 .clear {
   position: absolute;
-  right: var(--space-2);
+  right: 2px;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-sm);
   color: var(--color-muted);
 }
 
 .clear:hover {
-  background: var(--color-surface-sunken);
+  color: var(--color-ink);
 }
 
 .panel {
@@ -61,102 +62,76 @@
   left: 0;
   right: 0;
   z-index: var(--z-dropdown);
-  max-height: min(70vh, 480px);
+  max-height: min(76vh, 640px);
   overflow-y: auto;
-  padding: var(--space-2);
-  border: 1px solid var(--color-border);
+  padding: var(--space-4) var(--space-5);
   border-radius: var(--radius-md);
   background: var(--color-surface);
   box-shadow: var(--shadow-lg);
 }
 
-.note {
-  padding: var(--space-2) var(--space-3);
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
-.result {
+.department {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-2);
-  border-radius: var(--radius-sm);
-}
-
-.result:hover,
-.result:focus-visible {
-  background: var(--color-bg);
-}
-
-.thumb {
-  position: relative;
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  overflow: hidden;
-  border-radius: var(--radius-sm);
-  background: var(--color-photo);
-}
-
-.resultText {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.resultName {
-  font-size: var(--text-sm);
+  margin-bottom: var(--space-3);
+  padding: var(--space-3) 14px;
+  border-radius: 12px;
+  background: var(--color-gold-tint);
+  font-size: 0.9375rem;
   font-weight: var(--weight-semibold);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-.resultMeta {
-  font-family: var(--font-display);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
+.department:hover {
+  background: var(--color-gold-light);
+}
+
+.note {
+  padding-block: var(--space-1) var(--space-3);
+  font-size: 0.9375rem;
   color: var(--color-muted);
 }
 
 .all {
-  width: 100%;
-  margin-top: var(--space-1);
-  padding: var(--space-3);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-display);
-  font-size: var(--text-md);
-  font-weight: var(--weight-bold);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-accent-ink);
+  display: block;
+  padding-block: var(--space-4) var(--space-1);
+  border-top: 1px solid var(--color-border);
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
 }
 
-.all:hover {
-  background: var(--color-accent-soft);
+.screen .input {
+  border-color: var(--color-accent);
+  background: var(--color-surface);
 }
 
-.expanded {
-  flex-wrap: wrap;
-  align-items: flex-start;
-  max-width: none;
-  margin-bottom: var(--space-3);
+.screen .field {
+  position: sticky;
+  top: 0;
+  z-index: 1;
 }
 
-.expanded .icon {
-  top: 13px;
-}
-
-.expanded .clear {
-  top: 6px;
-}
-
-.expanded .panel {
-  position: relative;
-  top: auto;
-  width: 100%;
-  margin-top: var(--space-3);
+/* Back under the arrow: the field starts 44px in, the results don't. */
+.screen .panel {
+  position: static;
+  margin-left: -36px;
   max-height: none;
+  overflow: visible;
+  padding: var(--space-4) 0 0;
+  background: none;
   box-shadow: none;
+}
+
+/* On the sand screen the lines become one white sheet, edge to edge. */
+.screen .rows {
+  margin-inline: calc(-1 * var(--space-4));
+  background: var(--color-surface);
+}
+
+.screen .rows > li {
+  padding-inline: var(--space-4);
+}
+
+.screen .all {
+  border-top: 0;
 }

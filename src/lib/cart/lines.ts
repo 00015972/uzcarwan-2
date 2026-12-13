@@ -19,14 +19,13 @@ export function lineKey(productId: number, optionKey: string): string {
   return `${productId}_${optionKey}`;
 }
 
-/** Price × quantity, in the line's own currency. */
+/** Price × quantity in so'm. The currency the customer pays in is chosen at checkout. */
 export function lineTotal(it: CartItem): number {
-  return it.cur_price * it.qty;
+  return it.price * it.qty;
 }
 
-/** Lines in the shape `groupTotal` sums. */
-export function totalsInput(cart: CartItem[]) {
-  return cart.map((it) => ({ currency: it.currency, price: it.price, cur_price: it.cur_price, qty: it.qty }));
+export function cartTotal(cart: CartItem[]): number {
+  return cart.reduce((sum, it) => sum + lineTotal(it), 0);
 }
 
 /** Base stock units the other lines in `pool` already hold. */
@@ -45,7 +44,10 @@ export function capFor(cart: CartItem[], productId: number, option: BuyOption): 
   return Math.max(0, roundQty(free / option.multiplier, option.decimal));
 }
 
-function lineFor(p: Product, option: BuyOption, qty: number, max: number): CartItem {
+/** What a line keeps of its product. */
+export type CartProduct = Pick<Product, "id" | "name">;
+
+function lineFor(p: CartProduct, option: BuyOption, qty: number, max: number): CartItem {
   return {
     key: lineKey(p.id, option.key),
     product_id: p.id,
@@ -69,7 +71,7 @@ function lineFor(p: Product, option: BuyOption, qty: number, max: number): CartI
 }
 
 /** Adds `qty` of an option, never beyond what its stock has left. */
-export function addLine(cart: CartItem[], p: Product, option: BuyOption, qty: number): CartItem[] {
+export function addLine(cart: CartItem[], p: CartProduct, option: BuyOption, qty: number): CartItem[] {
   const max = capFor(cart, p.id, option);
   if (max < minQty(option.decimal) || !(qty > 0)) return cart;
 
@@ -188,7 +190,7 @@ export function stockProblems(items: OrderItemPayload[], products: Product[]): s
     const base = option.multiplier === 1 ? option : (productOptions(p).find((o) => o.multiplier === 1) ?? option);
     problems.push(
       option.poolStock > 0
-        ? `${name}: omborda ${fmtNumber(option.poolStock)} ${base.unit} qoldi, siz ${fmtNumber(used)} ${base.unit} so'radingiz`
+        ? `${name}: omborda ${fmtNumber(option.poolStock)} ${base.unit} qoldi, siz ${fmtNumber(used)} ${base.unit} so‘radingiz`
         : `${name}: tugagan`,
     );
   }

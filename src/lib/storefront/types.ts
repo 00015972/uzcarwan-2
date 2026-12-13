@@ -1,6 +1,6 @@
 /**
  * Types for the dukonline.uz Storefront API, taken from live responses of
- * `https://api.dukonline.uz/api/storefront/*` for the Surxon Weber tenant.
+ * `https://api.dukonline.uz/api/storefront/*` for the UZCARWAN tenant.
  *
  * The API has six endpoints and no per-product, category or pagination
  * endpoint, so the whole catalog arrives in one call and everything else is
@@ -10,35 +10,13 @@
 /** `tracked` products decrement stock; others are always sellable. */
 export type StockType = "tracked" | "untracked" | (string & {});
 
-/** A banner as the API sends it: a bare URL or an object. */
-export type RawStoreBanner =
-  | string
-  | {
-      id?: number;
-      image_url?: string;
-      image?: string;
-      url?: string;
-      photo?: string;
-      file?: string;
-      title?: string;
-      align?: string;
-      [key: string]: unknown;
-    };
-
-export interface StoreBanner {
-  image: string;
-  title: string;
-  align: "left" | "right";
-}
-
 export interface StoreInfo {
-  /** "Surxon Weber Biznes". */
+  /** "2-UZCARWAN". */
   organization: string;
-  /** "Surxon Weber": the store the stock comes from. */
+  /** The store the stock comes from. */
   store: string;
   /** A symbol (`"$"`), a code (`"USD"`) or a word (`"so'm"`). */
   currency: string;
-  banners: RawStoreBanner[];
 }
 
 /**
@@ -110,21 +88,11 @@ export interface Product {
   attributes: ProductAttributes;
 }
 
-export interface CategoryImage {
-  id: number;
-  image: string;
-}
-
 export interface CatalogResponse {
   store: string;
   results: Product[];
   show_stock: boolean;
   show_images: boolean;
-  category_images: CategoryImage[];
-}
-
-export interface TopProductsResponse {
-  product_ids: number[];
 }
 
 export interface Customer {
@@ -217,11 +185,4 @@ export interface OrderResponse {
   status?: string;
   total?: number;
   [key: string]: unknown;
-}
-
-/** A category derived from product rows; `parentId` null = top level. */
-export interface Category {
-  id: number;
-  name: string;
-  parentId: number | null;
 }

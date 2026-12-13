@@ -11,7 +11,7 @@ export function formatDate(iso?: string): string {
 const PAYMENT_METHODS: Record<string, string> = {
   cash: "Naqd",
   card: "Karta",
-  transfer: "O'tkazma",
+  transfer: "O‘tkazma",
   credit: "Nasiya",
   installment: "Bo‘lib to‘lash",
   mixed: "Aralash",

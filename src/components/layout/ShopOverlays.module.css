@@ -1,189 +1,83 @@
-.search input {
-  width: 100%;
-  min-height: 48px;
-  padding: var(--space-3);
-  border: 1.5px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
-}
-
-.search input:focus {
-  outline: none;
-  border-color: var(--color-ink);
-}
-
-.all {
+.department {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  margin-block: var(--space-4) var(--space-3);
-  padding: var(--space-3) var(--space-4);
+  gap: 14px;
+  min-height: 52px;
+  padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
-  background: var(--color-ink);
-  color: var(--color-on-dark);
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: var(--weight-bold);
-}
-
-.all .count {
-  margin-left: auto;
-  color: var(--color-on-dark-muted);
-}
-
-.categories {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.category {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
-}
-
-.category a {
-  flex: 1;
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
   font-weight: var(--weight-semibold);
 }
 
-.kind {
-  justify-content: space-between;
-}
-
-.kind > span:first-child {
-  display: grid;
-  gap: 1px;
-}
-
-.kindUse {
-  font-size: var(--text-xs);
-  font-weight: var(--weight-regular);
-  color: var(--color-muted);
-}
-
-.groupTitle {
-  margin-block: var(--space-5) var(--space-2);
-  font-family: var(--font-display);
-  font-size: var(--text-md);
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-}
-
-.colors {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.color {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 40px;
-  padding: 0 var(--space-3) 0 var(--space-2);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
+.department:hover {
   background: var(--color-surface);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
 }
 
-.color:hover {
-  border-color: var(--color-ink);
+.department[aria-current="page"] {
+  background: var(--color-surface-sunken);
 }
 
-.search {
-  display: block;
-  margin-bottom: var(--space-3);
+.departmentTitle {
+  flex: 1;
+  line-height: 1.25;
 }
 
 .count {
-  font-family: var(--font-display);
   font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  font-variant-numeric: tabular-nums;
   color: var(--color-muted);
 }
 
-.thumb {
-  position: relative;
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-  overflow: hidden;
-  border-radius: var(--radius-xs);
-  background: var(--color-photo);
+.everything {
+  color: var(--color-accent);
 }
 
-.expand {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-sm);
+.links {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border-strong);
 }
 
-.expand:hover {
-  background: var(--color-surface-muted);
-}
-
-.children {
-  padding: var(--space-1) 0 var(--space-2) var(--space-8);
-}
-
-.children a {
-  display: block;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
-}
-
-.children a:hover {
-  background: var(--color-surface-muted);
-}
-
-.categories a[aria-current] {
-  color: var(--color-accent-ink);
-}
-
-.note {
-  padding-block: var(--space-4);
-  color: var(--color-muted);
-}
-
-.calcLink {
+.links a {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-5);
-  padding: var(--space-4);
-  border: 1.5px dashed var(--color-border-strong);
+  justify-content: space-between;
+  min-height: 48px;
+  padding-inline: var(--space-3);
   border-radius: var(--radius-sm);
 }
 
-.calcLink > span {
+.links a:hover {
+  background: var(--color-surface);
+}
+
+.searchScreen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
   display: grid;
-  gap: 2px;
-  flex: 1;
-  font-size: var(--text-sm);
-  color: var(--color-muted);
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-content: start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom)) var(--space-2);
+  background: var(--color-bg);
 }
 
-.calcLink strong {
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  color: var(--color-ink);
+.searchBack {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 48px;
 }
 
-.calcLink:hover {
-  border-color: var(--color-accent);
+/* The results use the full width, under the back button too. */
+.searchScreen form {
+  grid-column: 2;
+  grid-row: 1;
 }
 
 .cartLines {

@@ -1,84 +1,69 @@
 .page {
-  padding-block: var(--space-6) var(--space-12);
+  padding-block: var(--space-5) var(--space-12);
+}
+
+.layout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.aside {
+  display: none;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
 }
 
 .head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--space-2) var(--space-4);
-  margin-bottom: var(--space-6);
-  padding-bottom: var(--space-4);
-  border-bottom: 3px solid var(--rule);
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: var(--text-3xl);
+  font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
   font-weight: var(--weight-heavy);
-  line-height: 1.1;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
   color: var(--color-accent);
 }
 
 .count {
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: var(--weight-semibold);
   color: var(--color-muted);
 }
 
-.layout {
+.rows {
   display: grid;
-  gap: var(--space-5);
-}
-
-.aside {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
 }
 
-.toolbar {
-  display: none;
-}
-
-.clearQuery {
-  font-size: var(--text-sm);
-  font-weight: var(--weight-bold);
-  color: var(--color-accent-ink);
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-6);
 }
 
 .suggestions {
-  margin-top: var(--space-4);
-}
-
-.suggestionsTitle {
-  margin-bottom: var(--space-4);
+  margin-block: var(--space-4);
   font-family: var(--font-display);
-  font-size: var(--text-2xl);
-  font-weight: var(--weight-bold);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-heavy);
 }
 
-@media (min-width: 1024px) {
-  .layout {
-    grid-template-columns: 240px minmax(0, 1fr);
-    align-items: start;
-    gap: var(--space-8);
-  }
-
+@media (min-width: 1100px) {
   .aside {
     display: block;
+    flex: 0 0 272px;
   }
-
-  .sortMobile {
+  /* The sidebar lists the departments there. */
+  .phoneTabs nav {
     display: none;
-  }
-
-  .toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: var(--space-4);
   }
 }

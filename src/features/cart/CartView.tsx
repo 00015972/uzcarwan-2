@@ -4,9 +4,9 @@ import { ShoppingCart } from "lucide-react";
 
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { totalsInput } from "@/lib/cart/lines";
+import { cartTotal } from "@/lib/cart/lines";
 import { useCart } from "@/lib/cart/useCart";
-import { groupTotal } from "@/lib/storefront/currency";
+import { som } from "@/lib/storefront/currency";
 
 import { CartLine } from "./CartLine";
 import styles from "./CartView.module.css";
@@ -20,15 +20,10 @@ export function CartView() {
     return (
       <EmptyState
         icon={<ShoppingCart size={32} aria-hidden />}
-        title="Savat bo'sh"
-        text="Bo'yoqni katalogdan tanlang yoki kalkulyatorda kerakli miqdorini hisoblab, savatga qo'shing."
+        title="Savat bo‘sh"
+        text="Kerakli mahsulotni katalogdan toping va miqdorini tanlab, savatga qo‘shing."
         action={
-          <div className={styles.emptyActions}>
-            <ButtonLink href="/catalog">Katalog</ButtonLink>
-            <ButtonLink href="/calculator" variant="secondary">
-              Kalkulyator
-            </ButtonLink>
-          </div>
+          <ButtonLink href="/catalog">Katalog</ButtonLink>
         }
       />
     );
@@ -59,7 +54,7 @@ export function CartView() {
           </div>
           <div className={`${styles.row} ${styles.totalRow}`}>
             <dt>Jami</dt>
-            <dd>{groupTotal(totalsInput(items))}</dd>
+            <dd>{som(cartTotal(items))}</dd>
           </div>
         </dl>
         <ButtonLink href="/checkout" size="lg" block>

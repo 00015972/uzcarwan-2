@@ -7,7 +7,7 @@ import { createPersistentStore } from "@/lib/persistent-store";
 import { useCatalog } from "@/lib/storefront/CatalogProvider";
 import type { Product } from "@/lib/storefront/types";
 
-import { addLine, removeLine, revalidateCart, sanitizeStoredCart, setLineQty } from "./lines";
+import { addLine, removeLine, revalidateCart, sanitizeStoredCart, setLineQty, type CartProduct } from "./lines";
 import type { CartItem } from "./types";
 
 /**
@@ -21,7 +21,7 @@ export function useCart() {
   const { value: items, ready } = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getServerSnapshot);
 
   const add = useCallback(
-    (product: Product, option: BuyOption, qty: number) =>
+    (product: CartProduct, option: BuyOption, qty: number) =>
       store.set((current) => revalidateCart(addLine(current, product, option, qty), products)),
     [products],
   );

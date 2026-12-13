@@ -1,30 +1,25 @@
-import { Container } from "@/components/ui/Container";
-
 import styles from "./HowToOrder.module.css";
-import { SectionHeading } from "./SectionHeading";
+import { Section } from "./Section";
 
 const STEPS = [
-  { title: "Tanlang", text: "Bo'yoq turini, rangini va hajmini tanlang yoki kalkulyatorda kerakli miqdorini hisoblang." },
-  { title: "Savatga qo'shing", text: "Nechta banka yoki chelak kerakligini kiriting. Kalkulyator natijasi bir bosishda savatga tushadi." },
-  { title: "Rasmiylashtiring", text: "Ism, telefon va manzilni yozing yoki uyingizni xaritada belgilang." },
-  { title: "Qo'ng'iroqni kuting", text: "Do'kon buyurtmani tekshiradi, yetkazib berish narxi va vaqtini telefonda kelishadi." },
+  { title: "Mahsulot va miqdorini tanlang", text: "Kilogramm, metr yoki dona: har bir mahsulot o‘z birligida sotiladi." },
+  { title: "Manzilni belgilang", text: "Xaritada yetkazish joyini ko‘rsating yoki o‘zingiz olib keting." },
+  { title: "Buyurtmani yuboring", text: "To‘lov naqd yoki karta orqali." },
 ];
 
-export function HowToOrder({ index }: { index: string }) {
+export function HowToOrder() {
   return (
-    <Container className={styles.section}>
-      <SectionHeading index={index} title="Qanday buyurtma beriladi" />
+    <Section title="Qanday buyurtma beriladi">
       <ol className={styles.steps}>
         {STEPS.map((step, i) => (
-          <li key={step.title} className={styles.step}>
-            <span className={styles.number} aria-hidden>
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <h3 className={styles.title}>{step.title}</h3>
+          <li key={step.title}>
+            <h3 className={styles.title}>
+              {i + 1}. {step.title}
+            </h3>
             <p className={styles.text}>{step.text}</p>
           </li>
         ))}
       </ol>
-    </Container>
+    </Section>
   );
 }

@@ -12,7 +12,7 @@ import { toOrderItems } from "@/lib/cart/lines";
 import { useCart } from "@/lib/cart/useCart";
 import { useCustomer } from "@/lib/customer/useCustomer";
 import { useCatalog } from "@/lib/storefront/CatalogProvider";
-import { fmtNumber, money, payPrice, payTotal, som, usdRate, type PayCurrency } from "@/lib/storefront/currency";
+import { fmtNumber, money, payPrice, payTotal, rateOf, som, usdRate, type PayCurrency } from "@/lib/storefront/currency";
 import type { CustomerAccountResponse, DeliveryType, OrderPayload } from "@/lib/storefront/types";
 
 import styles from "./CheckoutForm.module.css";
@@ -27,18 +27,18 @@ const PAYMENTS = [
 
 /** Shown only when something is priced in dollars, so there is a rate. */
 const CURRENCIES: { value: PayCurrency; title: string; text: string }[] = [
-  { value: "UZS", title: "So'm", text: "Hammasi so'mda" },
+  { value: "UZS", title: "So‘m", text: "Hammasi so‘mda" },
   { value: "USD", title: "Dollar", text: "Hammasi dollarda" },
-  { value: "MIX", title: "Dollar + so'm", text: "Har biri o'z valyutasida" },
+  { value: "MIX", title: "Dollar + so‘m", text: "Har biri o‘z valyutasida" },
 ];
 
-const CURRENCY_CHIP: Record<PayCurrency, string> = { UZS: "SO'M", USD: "USD", MIX: "USD + SO'M" };
+const CURRENCY_CHIP: Record<PayCurrency, string> = { UZS: "so‘m", USD: "USD", MIX: "USD + so‘m" };
 
 export function CheckoutForm() {
   const router = useRouter();
   const { items, ready, clear } = useCart();
   const { customer } = useCustomer();
-  const { products } = useCatalog();
+  const { products, reload } = useCatalog();
 
   // Null means untouched, so the signed-in customer's profile can prefill
   // the fields without overwriting anything typed.
@@ -61,7 +61,8 @@ export function CheckoutForm() {
 
   // The choice is shown to the customer only; the ERP prices the order itself.
   // Without a dollar price there is no rate, and each line keeps its currency.
-  const rate = usdRate(products);
+  // Until the catalog has loaded, the cart's own dollar lines give it.
+  const rate = usdRate(products) ?? rateOf(items);
   // "Dollar + so'm" only differs from the other two when the cart mixes currencies.
   const mixed = new Set(items.map((item) => item.currency || "")).size > 1;
   // Card terminals take so'm only.
@@ -71,11 +72,11 @@ export function CheckoutForm() {
   const converted = priced.some((line) => line.converted);
   const total = payTotal(items, mode, rate ?? 0);
   const hint = cardLocked
-    ? "Karta orqali to'lov faqat so'mda qabul qilinadi. Dollarda to'lash uchun naqd pulni tanlang."
+    ? "Karta orqali to‘lov faqat so‘mda qabul qilinadi. Dollarda to‘lash uchun naqd pulni tanlang."
     : mode === "MIX"
-      ? "Dollar narxdagi mahsulotlar uchun dollarda, qolganlari uchun so'mda to'laysiz."
+      ? "Dollar narxdagi mahsulotlar uchun dollarda, qolganlari uchun so‘mda to‘laysiz."
       : converted
-        ? `${mode === "UZS" ? "Dollar" : "So'm"} narxdagi mahsulotlar bugungi kurs bo'yicha ${mode === "UZS" ? "so'mda" : "dollarda"} hisoblandi.`
+        ? `${mode === "UZS" ? "Dollar" : "So‘m"} narxdagi mahsulotlar bugungi kurs bo‘yicha ${mode === "UZS" ? "so‘mda" : "dollarda"} hisoblandi.`
         : "";
 
   const code = customer?.customer_code;
@@ -154,7 +155,7 @@ export function CheckoutForm() {
       });
       const data = await response.json().catch(() => ({}));
       // Stock moved since the page loaded: a fresh catalog re-caps the cart.
-      if (response.status === 409) router.refresh();
+      if (response.status === 409) reload();
       if (!response.ok) throw new Error(data.error || "Xatolik yuz berdi");
       setOrderNo(data.order_no);
       clear();
@@ -171,9 +172,9 @@ export function CheckoutForm() {
     return (
       <EmptyState
         icon={<ShoppingCart size={32} aria-hidden />}
-        title="Savat bo'sh"
-        text="Buyurtma berish uchun avval kerakli bo'yoqni savatga qo'shing."
-        action={<ButtonLink href="/catalog">Katalogga o&apos;tish</ButtonLink>}
+        title="Savat bo‘sh"
+        text="Buyurtma berish uchun avval kerakli mahsulotni savatga qo‘shing."
+        action={<ButtonLink href="/catalog">Katalogga o‘tish</ButtonLink>}
       />
     );
   }
@@ -216,7 +217,7 @@ export function CheckoutForm() {
             onChange={setDelivery}
             options={[
               { value: "courier", label: "Yetkazib berish" },
-              { value: "pickup", label: "O'zim olib ketaman" },
+              { value: "pickup", label: "O‘zim olib ketaman" },
             ]}
           />
           {courier && (
@@ -228,11 +229,11 @@ export function CheckoutForm() {
                   autoComplete="street-address"
                   value={address}
                   onChange={(event) => setAddress(event.target.value)}
-                  placeholder="Ko'cha, uy, xonadon"
+                  placeholder="Ko‘cha, uy, xonadon"
                 />
               </label>
               <label className={styles.field}>
-                <span className={styles.label}>Mo&apos;ljal (ixtiyoriy)</span>
+                <span className={styles.label}>Mo‘ljal (ixtiyoriy)</span>
                 <input
                   className={styles.input}
                   value={landmark}
@@ -266,7 +267,7 @@ export function CheckoutForm() {
                     {STORE_CONTACT.hours && `. ${STORE_CONTACT.hours}`}
                   </>
                 ) : (
-                  "Buyurtma tayyor bo'lganda do'kon qo'ng'iroq qilib, olib ketish manzili va vaqtini aytadi."
+                  "Buyurtma tayyor bo‘lganda do‘kon qo‘ng‘iroq qilib, olib ketish manzili va vaqtini aytadi."
                 )}
               </span>
             </p>
@@ -274,8 +275,8 @@ export function CheckoutForm() {
         </section>
 
         <section className={styles.card}>
-          <h2 className={styles.cardTitle}>To&apos;lov usuli</h2>
-          <div className={styles.payments} role="radiogroup" aria-label="To'lov usuli">
+          <h2 className={styles.cardTitle}>To‘lov usuli</h2>
+          <div className={styles.payments} role="radiogroup" aria-label="To‘lov usuli">
             {PAYMENTS.map(({ value, title, text, Icon }) => (
               <button
                 key={value}
@@ -298,7 +299,7 @@ export function CheckoutForm() {
             <div className={styles.currency}>
               <div className={styles.currencyHead}>
                 <span id="pay-currency" className={styles.label}>
-                  Qaysi valyutada to&apos;laysiz?
+                  Qaysi valyutada to‘laysiz?
                 </span>
                 <span className={styles.currencyRate}>1 $ = {som(rate)}</span>
               </div>
@@ -335,14 +336,14 @@ export function CheckoutForm() {
         <section className={styles.card}>
           <h2 className={styles.cardTitle}>Izoh</h2>
           <label className={styles.field}>
-            <span className={styles.label}>Do&apos;kon uchun izoh (ixtiyoriy)</span>
+            <span className={styles.label}>Do‘kon uchun izoh (ixtiyoriy)</span>
             <textarea
               className={`${styles.input} ${styles.textarea}`}
               value={note}
               onChange={(event) => setNote(event.target.value)}
               maxLength={500}
               rows={3}
-              placeholder="Masalan: yukni tushirishga yordam kerak, qo'ng'iroq uchun qulay vaqt"
+              placeholder="Masalan: yukni tushirishga yordam kerak, qo‘ng‘iroq uchun qulay vaqt"
             />
           </label>
         </section>
@@ -365,7 +366,7 @@ export function CheckoutForm() {
               </span>
               <span className={styles.itemTotal}>
                 {money(pay.price * item.qty, pay.currency)}
-                {pay.converted && <span className={styles.itemConverted}>kurs bo&apos;yicha</span>}
+                {pay.converted && <span className={styles.itemConverted}>kurs bo‘yicha</span>}
               </span>
             </li>
           ))}
@@ -378,7 +379,7 @@ export function CheckoutForm() {
               </span>
               <strong>1 $ = {som(rate)}</strong>
             </span>
-            <span className={styles.rateNote}>Do&apos;konning bugungi kursi.</span>
+            <span className={styles.rateNote}>Do‘konning bugungi kursi.</span>
           </div>
         )}
         <div className={styles.total}>

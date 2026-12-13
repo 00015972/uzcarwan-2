@@ -35,7 +35,7 @@ export function CalcForm({
         </span>
         <div>
           <h2 id={`${formId}-title`} className={styles.title}>
-            Bo&apos;yoq kalkulyatori
+            Bo‘yoq kalkulyatori
           </h2>
           <p className={styles.summary}>Maydon, qatlam va sarfdan kerakli kilogramm</p>
         </div>

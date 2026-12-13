@@ -71,7 +71,7 @@ export const PAINT_FIELDS: Field[] = [
   {
     kind: "choice",
     id: "kind",
-    label: "Nima bilan bo'yaysiz",
+    label: "Nima bilan bo‘yaysiz",
     default: "emulsion",
     options: PAINT_KINDS.map((k) => ({ value: k.id, label: k.label })),
     hint: (values) => kindInfo(kindOf(values))!.use,
@@ -79,10 +79,10 @@ export const PAINT_FIELDS: Field[] = [
   {
     kind: "choice",
     id: "mode",
-    label: "O'lcham",
+    label: "O‘lcham",
     default: "room",
     options: [
-      { value: "room", label: "Xona o'lchami" },
+      { value: "room", label: "Xona o‘lchami" },
       { value: "area", label: "Tayyor maydon" },
     ],
     when: (values) => kindOf(values) === "emulsion",
@@ -96,24 +96,24 @@ export const PAINT_FIELDS: Field[] = [
     label: "Eshik va derazalar",
     unit: "m²",
     default: 4,
-    hint: "Bo'yalmaydigan joy. Eshik ≈ 1.6 m², deraza ≈ 1.8 m²",
+    hint: "Bo‘yalmaydigan joy. Eshik ≈ 1.6 m², deraza ≈ 1.8 m²",
     when: byRoom,
   },
   {
     kind: "choice",
     id: "ceiling",
-    label: "Shift ham bo'yaladimi",
+    label: "Shift ham bo‘yaladimi",
     default: "yes",
     options: [
       { value: "yes", label: "Ha" },
-      { value: "no", label: "Yo'q" },
+      { value: "no", label: "Yo‘q" },
     ],
     when: byRoom,
   },
   {
     kind: "number",
     id: "area",
-    label: "Bo'yaladigan maydon",
+    label: "Bo‘yaladigan maydon",
     unit: "m²",
     default: 10,
     hint: (values) =>
@@ -168,7 +168,7 @@ export function estimatePaint(values: FieldValues): PaintEstimate {
   const area = paintArea(values);
   const coats = Number(str(values, "coats")) || 2;
   const kg = area * coats * num(values, "rate") * (1 + RESERVE);
-  const info = [{ label: "Bo'yaladigan maydon", value: m2(area) }];
+  const info = [{ label: "Bo‘yaladigan maydon", value: m2(area) }];
   if (byRoom(values)) {
     const length = num(values, "length");
     const width = num(values, "width");

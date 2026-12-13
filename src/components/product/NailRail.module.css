@@ -1,0 +1,50 @@
+.rail {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.size {
+  display: flex;
+  flex: 1 0 40px;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: var(--space-1);
+}
+
+/* The gold rail the nails hang from. */
+.hang {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  border-top: 3px solid var(--color-gold);
+  color: #7d86a3;
+  transition: color var(--duration) var(--ease);
+}
+
+.size:hover .hang,
+.size[aria-checked="true"] .hang {
+  color: var(--color-accent);
+}
+
+.label {
+  display: grid;
+  place-items: center;
+  min-width: 38px;
+  height: 44px;
+  padding-inline: 4px;
+  border-radius: 9px;
+  background: var(--color-bg);
+  font-weight: var(--weight-bold);
+}
+
+.size[aria-checked="true"] .label {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.size:focus-visible {
+  outline-offset: -2px;
+}

@@ -62,3 +62,42 @@ export const shades = product({
   ],
 });
 export const byWeight = product({ id: 9003, name: "Akril emulsiya (oq)", units: [unit("Kilogram", 12000)] });
+
+/* Names and units from the live UZCARWAN feed (2026-12-13), which puts every product in the ERP category "Weber". */
+const feed: [name: string, price: number, unitName?: string][] = [
+  ["Мехмаш саморез кора 3,5х1,6 20 кг", 30250, "Kilogram"],
+  ["Мехмаш саморез кора 3,5х19 20 кг", 30250, "Kilogram"],
+  ["Мехмаш саморез кора 3,5х30 15 кг", 30250, "Kilogram"],
+  ["Мехмаш саморез кора 3,5х41 25 кг", 30250, "Kilogram"],
+  ["Мих 100", 12100, "Kilogram"],
+  ["Мих 150 20 кг", 12100, "Kilogram"],
+  ["Мих 20", 19360, "Kilogram"],
+  ["Мих 40 20кг", 12100],
+  ["Мих 200 (25кг)", 12100, "Kilogram"],
+  ["Узкабел АПУНП 2х2,5 (250м)", 2000, "Metr"],
+  ["Узкабел АПУНП 2х4 (200)", 3000, "Metr"],
+  ["Узкабел ПУГНП 2х075 300 м", 3450, "Metr"],
+  ["Узкабел ПУГНП 2х2,5", 11500, "Metr"],
+  ["Вебер Бордовий 2,7кг", 96800],
+  ["Вебер Кизил 2,7кг", 96800],
+  ["Вебер Синий 2,7кг", 96800],
+  ["Вебер Яшил 2,7кг", 96800],
+  ["Вебер антрацит серий 2,7 кг", 96800],
+  ["Синогипис 9,5 мм (68)", 45000],
+  ["Синогипис 12,5 мм (50)", 48000],
+  ["Синогипис яшил 12,5 мм (50)", 65000],
+  ["Барака кафел клей 25 кг", 25000],
+  ["Мемор кафел клей 25 кг", 30000],
+  ["Болга афикс 1500гр", 52030, "dona"],
+  ["Перчатка магнус кук (0444)", 9000, "dona"],
+  ["Эксперт электрод 3", 60000],
+  ["Годфих пена 750гр (55l)", 38000, "dona"],
+];
+export const hardware = feed.map(([name, price, unitName = "Dona"], i) =>
+  product({ id: 38001 + i, name, sku: `ART-${String(i + 1).padStart(6, "0")}`, category_name: "Weber", units: [unit(unitName, price)] }),
+);
+export const named = (name: string): Product => {
+  const found = hardware.find((p) => p.name === name);
+  if (!found) throw new Error(`No fixture named ${name}`);
+  return found;
+};

@@ -10,8 +10,8 @@ export default function NotFound() {
       <EmptyState
         icon={<SearchX size={32} aria-hidden />}
         title="Sahifa topilmadi"
-        text="Bu mahsulot sotuvdan olingan yoki havola noto'g'ri."
-        action={<ButtonLink href="/catalog">Katalogga o&apos;tish</ButtonLink>}
+        text="Bu mahsulot sotuvdan olingan yoki havola noto‘g‘ri."
+        action={<ButtonLink href="/catalog">Katalogga o‘tish</ButtonLink>}
       />
     </Container>
   );

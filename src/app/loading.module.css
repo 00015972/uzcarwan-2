@@ -18,12 +18,11 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 .card {
-  aspect-ratio: 3 / 4;
+  height: 132px;
 }
 
 @keyframes shimmer {

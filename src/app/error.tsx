@@ -12,7 +12,7 @@ export default function Error({ reset }: { error: Error & { digest?: string }; r
       <EmptyState
         icon={<RefreshCw size={32} aria-hidden />}
         title="Nimadir xato ketdi"
-        text="Sahifani qayta yuklab ko'ring."
+        text="Sahifani qayta yuklab ko‘ring."
         action={<Button onClick={reset}>Qayta urinish</Button>}
       />
     </Container>

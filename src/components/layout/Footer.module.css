@@ -2,7 +2,7 @@
   margin-top: var(--space-16);
   background: var(--color-surface-sunken);
   color: var(--color-muted);
-  font-size: var(--text-sm);
+  font-size: 0.9375rem;
 }
 
 /* The logo's dune, rising out of the page into the footer. */
@@ -54,10 +54,8 @@
 .heading {
   margin-bottom: var(--space-4);
   font-family: var(--font-display);
-  font-size: var(--text-sm);
+  font-size: var(--text-md);
   font-weight: var(--weight-heavy);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-ink);
 }
 
@@ -76,22 +74,46 @@
   text-decoration: underline;
 }
 
+.departments {
+  columns: 2;
+  column-gap: var(--space-6);
+}
+
+.departments li {
+  break-inside: avoid;
+  padding-block: 5px;
+}
+
+.departments a {
+  color: var(--color-accent);
+}
+
+.departments a:hover {
+  text-decoration: underline;
+}
+
 .terms li {
   max-width: 34ch;
 }
 
 .bottom {
-  padding-block: var(--space-5) calc(var(--space-5) + var(--mobile-nav-height) + env(safe-area-inset-bottom));
-  border-top: 1px solid var(--color-border-strong);
+  padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom));
   font-size: var(--text-xs);
+}
+
+.bottom span {
+  display: block;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border-strong);
 }
 
 @media (min-width: 768px) {
   /* The store column, then however many optional columns are showing. */
   .grid {
     grid-auto-flow: column;
-    grid-template-columns: 1.6fr;
+    grid-template-columns: 1.3fr 2fr;
     grid-auto-columns: 1fr;
+    gap: var(--space-12);
   }
   .bottom {
     padding-bottom: var(--space-5);

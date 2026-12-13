@@ -1,17 +1,19 @@
 # UZCARWAN
 
-Online paint store for **UZCARWAN** (*Trade · Partnership · Prosperity*): Weber
-Ultra acrylic emulsion, alkyd enamel and yacht varnish. The shop is a tenant
-of the dukonline.uz ERP: products, prices, stock, categories and customer
-accounts come from the dukonline Storefront API. The only thing the site
-writes back is an order.
+Online store for **UZCARWAN** (*Trade · Partnership · Prosperity*), a full
+hardware and building-materials shop: nails and screws, paint, hand tools,
+electrical goods, plumbing and garden, drywall, dry mixes and more, some 1,590
+products. The shop is a tenant of the dukonline.uz ERP: products, prices,
+stock and customer accounts come from the dukonline Storefront API. The only
+thing the site writes back is an order.
 
 Built with Next.js 16 (App Router), React 19 and CSS Modules. It deploys as a
 Cloudflare Worker through OpenNext.
 
-This project started as a copy of the earlier Surxon Weber storefront
-(`qurilish_mollari`), restyled with the new logo and a light "Karvon" design.
-The two projects are now separate, and changes to one do not reach the other.
+The repository was called `uzcarwan-1` until 2026-12-13. Old GitHub links
+redirect here. It began as a copy of the Surxon Weber paint store
+(`qurilish_mollari`), which is a separate project: changes to one do not reach
+the other.
 
 ## Getting started
 
@@ -46,8 +48,8 @@ npm run cf:deploy   # build + deploy to Cloudflare
 
 ## Deploying to Cloudflare
 
-The Worker is named `uzcarwan` (`wrangler.jsonc`). It has not been deployed
-yet. Once per account:
+The Worker is named `uzcarwan` (`wrangler.jsonc`) and is live at
+https://uzcarwan.dukonline.workers.dev. Once per account:
 
 ```bash
 npx wrangler login
@@ -82,65 +84,82 @@ royal-blue house. All surfaces are light. There are no dark bands.
 - **Gold is never text on a light surface**, because it fails contrast. Text
   on gold is navy (`--color-on-gold`). Gold-coloured labels use
   `--color-gold-ink`.
-- **The dune.** `--dune` (in `tokens.css`) draws the logo's two gold waves.
-  It runs along the bottom of the hero into the gold "Bo'yoq turlari" band,
-  and along the foot of the calculator panel. The footer has a sand-coloured
-  version of the same curve.
-- **Section headings** (`features/home/SectionHeading.tsx`) are a short gold
-  bar with the section number, then the title in blue Montserrat.
-- **Selected states** (size chips, colour filters, segmented controls) fill
-  with navy ink and use white text.
+- **The dune.** `--dune` (in `tokens.css`) draws the logo's two gold waves. It
+  runs along the bottom of the hero into the gold band of departments. The
+  footer has a sand-coloured version of the same curve.
+- **Rows, not photo cards.** The shop has photos for only a handful of
+  products, so nothing depends on them. Goods are listed as rows with their
+  sizes as buttons, and each department has its own icon
+  (`components/ui/DepartmentIcon.tsx`). A product page shows a photo only when
+  there is one.
+- **Drawn sizes.** Nails hang from a gold rail at their true relative length
+  (`NailRail.tsx`), and cable cross-sections are drawn to scale with each
+  other (`SizeShowcase.tsx`).
+- **Selected states** fill with blue and use white text.
 - **Type.** Montserrat (600–800) for headings, prices, buttons and labels,
   like the logo's tagline. Inter for body text and product names. Both load
-  Cyrillic for ERP names. Big headings are sentence case. Only small labels
-  and buttons are uppercase.
+  Cyrillic for ERP names. Headings and buttons are sentence case.
 - **Logo.** `src/assets/brand/uzcarwan-logo.jpg` is the artwork cropped to its
   content (1230 × 590). `components/layout/Logo.tsx` renders it through
   `next/image`. On white it sits as it is. On sand, pass `blend`, which
   multiplies the JPG's white background away. The favicon
   (`src/app/icon.svg`) is a simplified house over a gold dune.
+- **Desktop and phone.** From 860 px the search field is in the header. Below
+  that, the home page has its own field, other pages open a full search
+  screen, and the twelve departments scroll sideways in two rows.
 - `src/styles/tokens.css` is the only place colours, type, spacing, radii and
   shadows are defined. Every component styles itself in its own
   `*.module.css`.
 
 ## Brand name vs. the ERP
 
-The ERP still names the store **"Surxon Weber"** and the organization
-**"1-UZCARWAN"**. The visible brand comes from `BRAND` in
-`src/config/store.ts`, not from the API. That covers the page titles, link
-previews, header, hero and footer. Rename it there if the brand changes.
+The visible brand comes from `BRAND` in `src/config/store.ts`, not from the
+API. That covers the page titles, link previews, header, hero and footer.
+Rename it there if the brand changes. ERP banners are not shown.
 
-ERP banners are not shown on this site. The hero always shows the UZCARWAN
-logo. On 2026-12-12 the only ERP banner was the old dark "Surxon Weber
-Biznes" artwork, so the banner strip was removed. The API client still reads
-banners (`getStore().banners`), so a strip can be added back if the shop
-uploads new artwork.
+## How the catalog is organised
 
-## How paint is sold
+The ERP gives every product the category "Weber" and no type, brand, colour
+or size. All of that is read from the product's name.
 
-- **Type, colour and pack size come from the name.** The ERP sends none of
-  them ("WEBER YASHIL 2.7KG", "WEBER VUNUTURINNI 20KG", "WEBER YAHTA LAK 2.3KG"),
-  so `src/lib/materials/paint.ts` reads them:
-  - The type: an ERP category named like "Emal" / "Lak" / "Emulsiya" wins.
-    Otherwise words in the name decide (`lak`, `emal`, `vunuturinni`,
-    `akril`, ...), and a colour word alone means an enamel.
-  - The colour, from Uzbek, Russian and English words (`yashil`, `siniy`,
-    `oq`, ...).
-  - The pack, from "2.7KG" ("09KG" is read as 0.9 kg).
+- **Spelling.** Names are in Cyrillic Uzbek and Russian, and customers type in
+  Latin. `fold()` (`src/lib/text.ts`) writes both the same way, so "samorez"
+  finds "саморез" and "2x2.5" finds "2х2,5". Every rule below works on folded
+  text.
+- **Departments.** `src/lib/materials/departments.ts` lists the twelve
+  departments, the type tabs in each, and the name rules that place a
+  product. The first rule that matches wins. If the shop creates an ERP
+  category with the same name as a department ("Elektr va yoritish"), that
+  category wins over the name. A product in the wrong department is fixed
+  there, or by giving it that category in the ERP.
+- **Families.** The ERP lists every size as its own product.
+  `families.ts` groups products whose names differ only in size or colour into
+  one row: 1,588 products become about 870 rows. Box weights and the shop's
+  codes in brackets do not count as sizes. Each size keeps its own price,
+  stock and product page.
+- **Search** (`src/lib/storefront/search.ts`) matches every word of the query
+  against the name, article number, department, type and colour, with a table
+  of Uzbek and Russian synonyms. When nothing matches it suggests close
+  spellings. The browser loads the product list from `/api/catalog` only when
+  somebody uses the search field.
+- **Home page picks** (`showcase.ts`): the nails, the Uzkabel sizes, the Weber
+  shades and the three renovation lists are looked up in the live feed by
+  name. A block disappears by itself when the shop no longer has enough of it.
 
-  Products whose names differ only in pack size form one line, and every card
-  and product page links its other sizes.
-- **Catalog filters** are type and colour. ERP categories appear as a filter
-  only once the shop creates some.
-- **Units and variants** work as the ERP defines them (Dona, Kilogram, a box of
-  4 buckets...). Units of one product share its stock. Kilograms can be
-  ordered in tenths, counted goods only whole. The rules are in `units.ts` and
-  `options.ts`.
-- **USD prices** are intentional for some products and are shown in dollars,
-  with the ERP's so'm figure beside them on the product page. Totals are summed
-  per currency. At checkout the customer picks So'm, Dollar or Dollar + so'm.
-  This choice is display only and is not sent with the order. The rate is the
-  ERP's (`price / cur_price`).
+Catalog addresses: `/catalog?d=mix&t=samorez&b=Мехмаш&q=...&stock=1&sort=price-asc&n=48`
+(department, type, brands, search, in stock only, order, rows shown).
+
+## How goods are sold
+
+- **Units** work as the ERP defines them. Kilograms, metres and litres can be
+  ordered in tenths, pieces only whole. Units of one product share its stock.
+  The rules are in `units.ts` and `options.ts`.
+- **Stock.** A product the ERP reports as out of stock shows "Hozir omborda
+  yo‘q" and cannot be added to the cart.
+- **Prices** are in so'm everywhere, also for products the ERP prices in
+  dollars (it sends both figures). At checkout the customer picks So'm, Dollar
+  or Dollar + so'm. This choice is display only and is not sent with the
+  order. The rate is the ERP's (`price / cur_price`).
 - **Orders** send each line in its own unit, with `unit_id` only for a non-base
   unit. `/api/orders` re-checks stock first, because the ERP has answered
   over-stock on products without variants with a bare 500. Delivery is never
@@ -156,9 +175,9 @@ defaults to the type's usual figure (emulsion 0.2, enamel 0.13, varnish
 tin. Fields are declared as data in `src/lib/materials/calculator.ts`.
 
 `planPaint` then picks, for each line of that type in stock, the cheapest mix
-of tins that holds at least that much. Prices are compared in so'm, so
-USD-priced buckets compete fairly: 28.4 kg of emulsion is 1 × 20 kg + 3 × 4 kg.
-Each line (each enamel colour) gets its own "Savatga" button.
+of tins that holds at least that much. Each line (each enamel colour) gets its
+own "Savatga" button. Paint type, colour and pack size are read from the name
+in `src/lib/materials/paint.ts`.
 
 ## Shop details
 
@@ -173,21 +192,22 @@ src/
 ├── app/                routes only: layout, pages, loading/error/not-found, api/, icon.svg
 ├── assets/brand/       the UZCARWAN logo
 ├── features/           each page's building blocks
-│   ├── home/           Hero, KindTiles (gold band), ProductSection, CalculatorBand, HowToOrder, SectionHeading
-│   ├── catalog/        FilterPanel, FiltersDrawer, SortSelect, URL params
+│   ├── home/           Hero, HeroSearch, Departments, SizeShowcase, Shelf, HowToOrder, Section
+│   ├── catalog/        DepartmentNav, FilterBar, SortSelect, URL params
 │   ├── product/        ProductDetail, Gallery, OptionPicker, BuyBox, SpecTable
 │   ├── calculator/     CalculatorView, CalcForm, CalcResult
 │   ├── cart/           CartView, CartLine
 │   ├── checkout/       CheckoutForm, MapPicker, OrderSuccess
 │   └── account/        AccountView, LoginForm, CustomerPortal
 ├── components/
-│   ├── layout/         Header, Logo, SearchBox, MobileNav, ShopOverlays, Footer, Breadcrumbs
-│   ├── product/        ProductCard, ProductGrid
-│   └── ui/             Button, Container, Dialog, Stepper, Segmented, Price, SafeImage, Swatch, ...
+│   ├── layout/         Header, Logo, SearchBox, ShopOverlays (menu, cart, search), Footer, Breadcrumbs
+│   ├── product/        FamilyRow (sizes + buy), ProductRows (plain lines), NailRail, BuyControls
+│   └── ui/             Button, Container, DepartmentIcon, Dialog, Stepper, Segmented, Price, ...
 ├── config/             brand name and shop contact details
 ├── lib/
-│   ├── storefront/     API client, store (the one data seam), catalog logic, types, currency
-│   ├── materials/      paint (type, colour, pack, tin plans), calculator, units, buy options, specs
+│   ├── text.ts         fold(): one spelling for Latin and Cyrillic
+│   ├── storefront/     API client, store (the one data seam), catalog logic, search, types, currency
+│   ├── materials/      departments, families, rows, showcase, paint, calculator, units, options, specs
 │   ├── cart/           pure reducers (lines.ts), quantities, useCart, CartSync
 │   └── customer/       session cookie, useCustomer
 └── styles/             tokens.css (design tokens), reset.css
@@ -196,16 +216,13 @@ src/
 ## Notes
 
 - The API has no per-product, category or pagination endpoint. The whole
-  catalog comes in one response (cached 60 s). Categories, search, filters
-  and similar products are derived from it in
-  `src/lib/storefront/catalog.ts`. Products without a category are grouped as
-  "Boshqa mahsulotlar".
-- With an empty catalog the home page still works. It hides the gold
-  paint-type band and the hero's dune with it.
-- The cart is kept in localStorage and re-checked against the catalog on
-  every load (prices, stock caps, removed products).
+  catalog comes in one response (cached 60 s), and every list is derived from
+  it in `src/lib/storefront/catalog.ts`.
+- The cart is kept in localStorage and re-checked against the catalog (prices,
+  stock caps, removed products).
 - Customers sign in with their in-store code (`CUST-XXXXXX`). It is mirrored
   into an httpOnly cookie so the server can fetch their personal prices.
-- Copy is Uzbek (Latin) only.
-- `tests/fixtures.ts` holds the Weber catalog as the ERP sent it on
-  2026-10-21. The unit tests (`npm test`) run on it.
+- Copy is Uzbek (Latin) only. Product names stay as the ERP has them.
+- `tests/fixtures.ts` holds real names from the live feed. When a product lands
+  in the wrong department or row, add its name there and a check in
+  `tests/hardware.test.ts` before changing a rule.

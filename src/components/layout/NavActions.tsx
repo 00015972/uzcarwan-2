@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Calculator, LayoutGrid, Search, User } from "lucide-react";
+import { ArrowLeft, Menu, Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -9,42 +9,35 @@ import { useCustomer } from "@/lib/customer/useCustomer";
 import styles from "./NavActions.module.css";
 import { useShopUi } from "./ShopUi";
 
-export function CatalogButton({ className }: { className?: string }) {
+export function DepartmentsButton({ className, labelClassName }: { className?: string; labelClassName?: string }) {
   const { open, overlay } = useShopUi();
   return (
-    <button type="button" className={className} onClick={() => open("catalog")} aria-haspopup="dialog" aria-expanded={overlay === "catalog"}>
-      <LayoutGrid size={18} aria-hidden />
-      Katalog
+    <button type="button" className={className} onClick={() => open("menu")} aria-haspopup="dialog" aria-expanded={overlay === "menu"} aria-label="Bo‘limlar">
+      <Menu size={24} strokeWidth={2.2} aria-hidden />
+      <span className={labelClassName}>Bo‘limlar</span>
     </button>
   );
 }
 
+/** Opens the search screen on phones. The home page has its own field, so it is left out there. */
 export function SearchTrigger({ className }: { className?: string }) {
+  const pathname = usePathname();
   const { open } = useShopUi();
+  if (pathname === "/") return null;
   return (
     <button type="button" className={className} onClick={() => open("search")} aria-label="Qidiruvni ochish" aria-haspopup="dialog">
-      <Search size={22} aria-hidden />
+      <Search size={22} strokeWidth={2.2} aria-hidden />
     </button>
   );
 }
 
-export function CalculatorLink({ className, labelClassName }: { className?: string; labelClassName?: string }) {
+export function AccountLink({ className }: { className?: string }) {
   const pathname = usePathname();
-  return (
-    <Link href="/calculator" className={className} aria-current={pathname.startsWith("/calculator") ? "page" : undefined}>
-      <Calculator size={22} strokeWidth={1.75} aria-hidden />
-      <span className={labelClassName}>Kalkulyator</span>
-    </Link>
-  );
-}
-
-export function AccountLink({ className, labelClassName }: { className?: string; labelClassName?: string }) {
   const { customer, ready } = useCustomer();
-  const name = ready && customer ? customer.name || customer.customer_name || customer.customer_code : "";
+  const name = ready && customer ? customer.name || customer.customer_name || "" : "";
   return (
-    <Link href="/account" className={className} aria-label={name ? `${name}: shaxsiy kabinet` : "Mijoz sifatida kirish"}>
-      {name ? <span className={styles.avatar}>{name.charAt(0).toUpperCase()}</span> : <User size={22} strokeWidth={1.75} aria-hidden />}
-      <span className={labelClassName}>{name ? "Hisobim" : "Kirish"}</span>
+    <Link href="/account" className={className} aria-current={pathname.startsWith("/account") ? "page" : undefined} aria-label={name ? `Kabinet: ${name}` : undefined}>
+      Kabinet
     </Link>
   );
 }

@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { estimatePaint, PAINT_FIELDS, type Field, type FieldValues } from "@/lib/materials/calculator";
 import type { PaintKind } from "@/lib/materials/paint";
+import type { Product } from "@/lib/storefront/types";
 
 import { CalcForm } from "./CalcForm";
 import { CalcResult } from "./CalcResult";
@@ -33,7 +34,7 @@ function toValues(fields: Field[], drafts: Drafts): FieldValues {
  * The paint calculator. The chosen type is kept in the URL
  * (`/calculator?kind=enamel`) so product pages can link straight to it.
  */
-export function CalculatorView({ initialKind }: { initialKind: PaintKind }) {
+export function CalculatorView({ initialKind, products }: { initialKind: PaintKind; products: Product[] }) {
   const [drafts, setDrafts] = useState<Drafts>({ kind: initialKind });
   const values = toValues(PAINT_FIELDS, drafts);
   const estimate = estimatePaint(values);
@@ -58,7 +59,7 @@ export function CalculatorView({ initialKind }: { initialKind: PaintKind }) {
         onChange={change}
         onReset={() => setDrafts({ kind: String(values.kind) })}
       />
-      <CalcResult estimate={estimate} />
+      <CalcResult estimate={estimate} products={products} />
     </div>
   );
 }

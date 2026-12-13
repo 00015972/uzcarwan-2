@@ -13,7 +13,7 @@ function withThousands(value: string): string {
 
 /** `som(50000) -> "50 000 so'm"`. */
 export function som(amount: number | null | undefined): string {
-  return withThousands(Math.round(Number(amount) || 0).toString()) + " so'm";
+  return withThousands(Math.round(Number(amount) || 0).toString()) + " so‘m";
 }
 
 /** `money(50, "USD") -> "$50"`, `money(50000, "") -> "50 000 so'm"`. */
@@ -57,14 +57,17 @@ export type PayCurrency = "UZS" | "USD" | "MIX";
  * the rate is read off them; the most common one wins should a price have
  * been rounded. Null when nothing is priced in dollars.
  */
-export function usdRate(products: Product[]): number | null {
+export function usdRate(products: Pick<Product, "units" | "variants">[]): number | null {
+  return rateOf(products.flatMap((p) => [...(p.units ?? []), ...(p.variants ?? [])]));
+}
+
+/** The same rate read off any priced rows, such as cart lines. */
+export function rateOf(rows: { currency?: string; price: number; cur_price?: number | null }[]): number | null {
   const counts = new Map<number, number>();
-  for (const p of products ?? []) {
-    for (const row of [...(p.units ?? []), ...(p.variants ?? [])]) {
-      if (row.currency !== "USD" || !(row.cur_price > 0) || !(row.price > 0)) continue;
-      const rate = Math.round(row.price / row.cur_price);
-      counts.set(rate, (counts.get(rate) ?? 0) + 1);
-    }
+  for (const row of rows) {
+    if (row.currency !== "USD" || !row.cur_price || !(row.cur_price > 0) || !(row.price > 0)) continue;
+    const rate = Math.round(row.price / row.cur_price);
+    counts.set(rate, (counts.get(rate) ?? 0) + 1);
   }
   let best: number | null = null;
   for (const [rate, count] of counts) if (best === null || count > counts.get(best)!) best = rate;

@@ -64,7 +64,7 @@ export function Stepper({
           </span>
         )}
       </label>
-      <button type="button" className={styles.button} onClick={() => onStep(1)} disabled={!canIncrease} aria-label="Ko'paytirish">
+      <button type="button" className={styles.button} onClick={() => onStep(1)} disabled={!canIncrease} aria-label="Ko‘paytirish">
         <Plus size={16} aria-hidden />
       </button>
     </div>

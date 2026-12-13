@@ -45,8 +45,8 @@ export function LoginForm({ onLogin }: { onLogin: (customer: Customer) => void }
       </span>
       <h1 className={styles.title}>Mijoz sifatida kirish</h1>
       <p className={styles.text}>
-        Do&apos;kondan olgan ID raqamingizni kiriting. Kirgach, shaxsiy narxlaringiz, xaridlaringiz va qarzingizni
-        ko&apos;rasiz.
+        Do‘kondan olgan ID raqamingizni kiriting. Kirgach, shaxsiy narxlaringiz, xaridlaringiz va qarzingizni
+        ko‘rasiz.
       </p>
       <label className={styles.field}>
         <span className="sr-only">Mijoz ID raqami</span>

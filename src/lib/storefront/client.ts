@@ -7,7 +7,6 @@ import type {
   OrderPayload,
   OrderResponse,
   StoreInfo,
-  TopProductsResponse,
 } from "./types";
 
 /**
@@ -83,7 +82,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   return res.json() as Promise<T>;
 }
 
-/** Store name, display currency and the banners uploaded in the ERP. */
+/** Store name and display currency. */
 export function getStoreInfo() {
   return request<StoreInfo>("/storefront/info/", { revalidate: 300 });
 }
@@ -98,11 +97,6 @@ export function getCatalog(customerCode?: string) {
   return request<CatalogResponse>(`/storefront/products/${query}`, {
     revalidate: customerCode ? 0 : 60,
   });
-}
-
-/** Best sellers, as bare IDs to match against the catalog. */
-export function getTopProductIds(limit = 12) {
-  return request<TopProductsResponse>(`/storefront/top-products/?limit=${limit}`, { revalidate: 300 });
 }
 
 /** Exchanges a customer code printed in-store for the customer record. */

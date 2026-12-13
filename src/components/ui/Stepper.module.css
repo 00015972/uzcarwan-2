@@ -1,7 +1,7 @@
 .stepper {
   display: inline-flex;
   align-items: center;
-  border: 1.5px solid var(--color-ink);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
 }
@@ -11,7 +11,7 @@
 }
 
 .sm {
-  height: 36px;
+  height: 40px;
 }
 
 .button {
@@ -19,7 +19,7 @@
   place-items: center;
   width: 44px;
   height: 100%;
-  color: var(--color-ink);
+  color: var(--color-accent);
   transition: background var(--duration) var(--ease);
 }
 
@@ -28,7 +28,7 @@
 }
 
 .sm .button {
-  width: 34px;
+  width: 38px;
 }
 
 .button:disabled {
@@ -41,12 +41,11 @@
   align-items: baseline;
   justify-content: center;
   gap: 3px;
-  min-width: 64px;
+  flex: 1;
+  min-width: 58px;
   height: 100%;
   padding-inline: var(--space-1);
-  border-inline: 1px solid var(--color-border);
-  align-content: center;
-  flex-wrap: wrap;
+  align-items: center;
 }
 
 .input {
@@ -55,9 +54,8 @@
   border: 0;
   background: transparent;
   text-align: center;
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: var(--weight-bold);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
 }
 
@@ -70,7 +68,7 @@
 }
 
 .suffix {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   color: var(--color-muted);
 }

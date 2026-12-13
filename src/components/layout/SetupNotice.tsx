@@ -16,7 +16,7 @@ export function SetupNotice({ reason }: { reason?: FailureReason; error?: string
   return (
     <EmptyState
       icon={<CircleAlert size={32} aria-hidden />}
-      title={auth ? "Do'kon hali sozlanmagan" : "Katalog vaqtincha ochilmadi"}
+      title={auth ? "Do‘kon hali sozlanmagan" : "Katalog vaqtincha ochilmadi"}
       action={<Button variant="secondary" disabled={pending} onClick={() => startTransition(() => router.refresh())}>{pending ? "Yuklanmoqda..." : "Qayta urinish"}</Button>}
       text={
         auth

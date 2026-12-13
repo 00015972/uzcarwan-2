@@ -147,7 +147,7 @@ function MapDialog({
       <button type="button" className={`${styles.round} ${styles.close}`} aria-label="Xaritani yopish" onClick={onClose}>
         <X size={18} aria-hidden />
       </button>
-      <button type="button" className={`${styles.round} ${styles.locate}`} aria-label="Joylashuvimni ko'rsatish" onClick={locate}>
+      <button type="button" className={`${styles.round} ${styles.locate}`} aria-label="Joylashuvimni ko‘rsatish" onClick={locate}>
         <Crosshair size={20} aria-hidden />
       </button>
       <div className={styles.panel}>

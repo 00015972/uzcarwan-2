@@ -3,7 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
-type Overlay = "cart" | "catalog" | "search" | null;
+type Overlay = "cart" | "menu" | "search" | null;
 interface ShopUiValue {
   overlay: Overlay;
   open: (overlay: Exclude<Overlay, null>) => void;

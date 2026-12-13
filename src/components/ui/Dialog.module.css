@@ -68,9 +68,21 @@
   max-width: 440px;
   max-height: none;
   height: 100dvh;
-  margin-left: auto;
   border-radius: 0;
+}
+
+.side .body {
+  flex: 1;
+}
+
+.right {
+  margin-left: auto;
   animation-name: slide;
+}
+
+.left {
+  margin-right: auto;
+  animation-name: slide-left;
 }
 
 @keyframes enter {
@@ -80,6 +92,11 @@
 
 @keyframes slide {
   from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes slide-left {
+  from { opacity: 0; transform: translateX(-24px); }
   to { opacity: 1; transform: none; }
 }
 

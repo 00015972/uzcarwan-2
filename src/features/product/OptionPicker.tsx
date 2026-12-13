@@ -1,7 +1,7 @@
 "use client";
 
 import type { BuyOption } from "@/lib/materials/options";
-import { fmtNumber, money } from "@/lib/storefront/currency";
+import { fmtNumber, som } from "@/lib/storefront/currency";
 
 import styles from "./OptionPicker.module.css";
 
@@ -48,7 +48,7 @@ export function OptionPicker({
               </span>
             )}
             <span className={styles.price}>
-              {money(option.curPrice, option.currency)} / {option.unit}
+              {som(option.price)} / {option.unit}
             </span>
             {!option.inStock ? (
               <span className={styles.sub}>Tugagan</span>

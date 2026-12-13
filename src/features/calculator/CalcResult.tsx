@@ -5,21 +5,23 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 
 import { Button } from "@/components/ui/Button";
+import { DepartmentIcon } from "@/components/ui/DepartmentIcon";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { Swatch } from "@/components/ui/Swatch";
 import { cartFeedback } from "@/lib/cart/feedback";
 import { useCart } from "@/lib/cart/useCart";
 import { RESERVE, type PaintEstimate } from "@/lib/materials/calculator";
 import { formatKg, kindInfo, paintInfo, planPaint, type PackPick, type SeriesPlan } from "@/lib/materials/paint";
-import { useCatalog } from "@/lib/storefront/CatalogProvider";
-import { fmtNumber, groupTotal, money } from "@/lib/storefront/currency";
+import { fmtNumber, som } from "@/lib/storefront/currency";
+import { isRenderableImageUrl } from "@/lib/storefront/images";
+import type { Product } from "@/lib/storefront/types";
 
 import styles from "./CalcResult.module.css";
 
 /** At most this many lines (colours) are offered for one result. */
 const MAX_PLANS = 6;
 
-const totalOf = (picks: PackPick[]) => groupTotal(picks.map((p) => ({ currency: p.option.currency, price: p.option.price, cur_price: p.option.curPrice, qty: p.qty })));
+const totalOf = (picks: PackPick[]) => som(picks.reduce((sum, p) => sum + p.option.price * p.qty, 0));
 
 function PickRow({ pick }: { pick: PackPick }) {
   const { product, option, qty } = pick;
@@ -27,14 +29,14 @@ function PickRow({ pick }: { pick: PackPick }) {
   return (
     <li className={styles.fit}>
       <Link href={`/product/${product.id}`} className={styles.thumb} tabIndex={-1} aria-hidden>
-        <SafeImage src={option.image || product.image} alt="" sizes="56px" />
+        {isRenderableImageUrl(option.image) ? <SafeImage src={option.image} alt="" sizes="56px" /> : <DepartmentIcon id="boyoq" size={32} />}
       </Link>
       <div className={styles.fitText}>
         <Link href={`/product/${product.id}`} className={styles.fitName}>
           {product.name}
         </Link>
         <span className={styles.fitMath}>
-          {fmtNumber(qty)} {option.unit} × {money(option.curPrice, option.currency)} = <strong>{money(option.curPrice * qty, option.currency)}</strong>
+          {fmtNumber(qty)} {option.unit} × {som(option.price)} = <strong>{som(option.price * qty)}</strong>
         </span>
         {short && (
           <span className={styles.warn}>
@@ -90,8 +92,7 @@ function PlanCard({ plan }: { plan: SeriesPlan }) {
 }
 
 /** How much paint, and the cheapest tins in the catalog that hold it. */
-export function CalcResult({ estimate }: { estimate: PaintEstimate }) {
-  const { products } = useCatalog();
+export function CalcResult({ estimate, products }: { estimate: PaintEstimate; products: Product[] }) {
   const type = kindInfo(estimate.kind)!;
   const plans = planPaint(products, estimate.kind, estimate.kg).slice(0, MAX_PLANS);
   const hasKind = products.some((p) => paintInfo(p).kind === estimate.kind);
@@ -110,7 +111,7 @@ export function CalcResult({ estimate }: { estimate: PaintEstimate }) {
           </div>
           {plans.length > 0 ? (
             <>
-              {plans.length > 1 && <p className={styles.choose}>{plans.some((p) => p.color) ? "Rangini tanlang:" : "Tanlang:"}</p>}
+              {plans.length > 1 && <p className={styles.choose}>Mahsulotni tanlang:</p>}
               <ul className={styles.plans}>
                 {plans.map((plan) => (
                   <PlanCard key={plan.series} plan={plan} />
@@ -139,7 +140,7 @@ export function CalcResult({ estimate }: { estimate: PaintEstimate }) {
         </li>
         <li>
           <Info size={14} aria-hidden />
-          {Math.round(RESERVE * 100)}% zaxira qo‘shilgan. Har bir rang uchun eng arzon chiqadigan bankalar to‘plami tanlangan.
+          {Math.round(RESERVE * 100)}% zaxira qo‘shilgan. Har bir mahsulot uchun eng arzon chiqadigan bankalar to‘plami tanlangan.
         </li>
       </ul>
     </section>

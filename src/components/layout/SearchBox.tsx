@@ -3,123 +3,127 @@
 import { Search, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useId, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useId, useMemo, useRef, useState } from "react";
 
-import { SafeImage } from "@/components/ui/SafeImage";
-import { optionPriceGroups, productOptions } from "@/lib/materials/options";
-import { matchesSearch, searchSuggestions } from "@/lib/storefront/catalog";
+import { ProductRows } from "@/components/product/ProductRows";
+import { DepartmentIcon } from "@/components/ui/DepartmentIcon";
+import { rowItem } from "@/lib/materials/rows";
 import { useCatalog } from "@/lib/storefront/CatalogProvider";
-import { money } from "@/lib/storefront/currency";
+import { departmentOf, searchProducts, searchSuggestions } from "@/lib/storefront/search";
 
 import styles from "./SearchBox.module.css";
 
 /**
- * Search by name, article or description, with suggestions as you type.
- * Enter opens the full results on the catalog page.
+ * Search as you type, in Latin or Cyrillic. In the header the results drop
+ * down under the field; `screen` is the phone's full search screen, where
+ * they fill the page. Enter opens all of them in the catalog.
  */
-export function SearchBox({ expanded = false, onNavigate }: { expanded?: boolean; onNavigate?: () => void }) {
+export function SearchBox({ screen = false, onNavigate }: { screen?: boolean; onNavigate?: () => void }) {
   const router = useRouter();
-  const { products } = useCatalog();
+  const { products, status, load } = useCatalog();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
-  const listId = useId();
+  const panelId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const trimmed = query.trim();
-  const { results, exact } = useMemo(() => {
-    if (!trimmed) return { results: [], exact: true };
-    const found = products.filter((p) => matchesSearch(p, trimmed));
-    return found.length
-      ? { results: found.slice(0, 6), exact: true }
-      : { results: searchSuggestions(trimmed, products, 6), exact: false };
+  const typed = query.trim();
+  const trimmed = useDeferredValue(typed);
+  const { found, department, similar } = useMemo(() => {
+    const found = trimmed ? searchProducts(products, trimmed) : [];
+    return { found, department: departmentOf(found), similar: trimmed && !found.length ? searchSuggestions(trimmed, products, 6) : [] };
   }, [products, trimmed]);
 
-  const go = () => {
+  const limit = screen ? 30 : 6;
+  const items = useMemo(() => (found.length ? found : similar).slice(0, limit).map((p) => rowItem(p)), [found, similar, limit]);
+  const allHref = typed ? `/catalog?q=${encodeURIComponent(typed)}` : "/catalog";
+
+  const leave = () => {
     setOpen(false);
     inputRef.current?.blur();
-    router.push(trimmed ? `/catalog?q=${encodeURIComponent(trimmed)}` : "/catalog");
     onNavigate?.();
   };
 
   return (
     <form
       role="search"
-      className={`${styles.form} ${expanded ? styles.expanded : ""}`}
+      className={`${styles.form} ${screen ? styles.screen : ""}`}
       onSubmit={(event) => {
         event.preventDefault();
-        go();
+        router.push(allHref);
+        leave();
       }}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open && !screen) {
+          setOpen(false);
+          inputRef.current?.focus();
+        }
+      }}
     >
-      <Search size={18} className={styles.icon} aria-hidden />
-      <input
-        ref={inputRef}
-        data-autofocus={expanded ? "" : undefined}
-        className={styles.input}
-        type="search"
-        placeholder="Emal, yashil, lak yoki artikul"
-        aria-label="Qidirish"
-        role="combobox"
-        aria-autocomplete="list"
-        aria-controls={listId}
-        aria-expanded={open && Boolean(trimmed)}
-        value={query}
-        onChange={(event) => {
-          setQuery(event.target.value);
-          setOpen(true);
-        }}
-        onFocus={() => setOpen(true)}
-        onKeyDown={(event) => {
-          if (event.key === "Escape") setOpen(false);
-        }}
-      />
-      {query && (
-        <button
-          type="button"
-          className={styles.clear}
-          aria-label="Tozalash"
-          onClick={() => {
-            setQuery("");
-            inputRef.current?.focus();
+      <div className={styles.field}>
+        <Search size={20} className={styles.icon} aria-hidden />
+        <input
+          ref={inputRef}
+          data-autofocus={screen ? "" : undefined}
+          className={styles.input}
+          type="search"
+          enterKeyHint="search"
+          autoComplete="off"
+          placeholder={screen ? "Masalan: kabel 2x2,5" : "Mahsulot nomi yoki artikul"}
+          aria-label="Qidirish"
+          aria-controls={panelId}
+          value={query}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setOpen(true);
+            load();
           }}
-        >
-          <X size={16} aria-hidden />
-        </button>
-      )}
+          onFocus={() => {
+            setOpen(true);
+            load();
+          }}
+        />
+        {query && (
+          <button
+            type="button"
+            className={styles.clear}
+            aria-label="Tozalash"
+            onClick={() => {
+              setQuery("");
+              inputRef.current?.focus();
+            }}
+          >
+            <X size={18} aria-hidden />
+          </button>
+        )}
+      </div>
 
-      {open && trimmed && (
-        <div id={listId} className={styles.panel}>
-          {results.length === 0 ? (
-            <p className={styles.note}>Hech narsa topilmadi</p>
+      {(screen || open) && typed && (
+        <div id={panelId} className={styles.panel}>
+          {status === "failed" ? (
+            <p className={styles.note}>Katalog yuklanmadi. Enter bosing: natijalar alohida sahifada ochiladi.</p>
+          ) : status !== "ready" ? (
+            <p className={styles.note} aria-live="polite">
+              Qidirilmoqda...
+            </p>
           ) : (
             <>
-              {!exact && <p className={styles.note}>Aniq mos kelmadi. Balki shular:</p>}
-              <ul>
-                {results.map((p) => {
-                  const prices = optionPriceGroups(productOptions(p));
-                  return (
-                    <li key={p.id}>
-                      <Link href={`/product/${p.id}`} className={styles.result} onClick={() => { setOpen(false); onNavigate?.(); }}>
-                        <span className={styles.thumb}>
-                          <SafeImage src={p.image} alt="" sizes="44px" />
-                        </span>
-                        <span className={styles.resultText}>
-                          <span className={styles.resultName}>{p.name}</span>
-                          <span className={styles.resultMeta}>
-                            {prices.map(({ option, varies }) => `${money(option.curPrice, option.currency)}${varies ? " dan" : ""} / ${option.unit}`).join(" · ")}
-                          </span>
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-              {exact && (
-                <button type="submit" className={styles.all}>
-                  Barcha natijalar
-                </button>
+              {department && (
+                <Link href={`/catalog?d=${department.id}`} className={styles.department} onClick={leave}>
+                  <DepartmentIcon id={department.id} size={28} />
+                  {department.title} bo‘limi
+                </Link>
+              )}
+              <p className={styles.note} aria-live="polite">
+                {found.length ? `${found.length} ta mahsulot topildi` : similar.length ? "Aniq mos kelmadi. Balki shular:" : "Hech narsa topilmadi"}
+              </p>
+              <ProductRows items={items} onNavigate={leave} className={styles.rows} />
+              {found.length > limit && (
+                <Link href={allHref} className={styles.all} onClick={leave}>
+                  Barchasi, {found.length} ta
+                </Link>
               )}
             </>
           )}

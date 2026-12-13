@@ -16,13 +16,13 @@ export async function POST(request: Request) {
       );
     }
     if (!payload.items?.length) {
-      return NextResponse.json({ error: "Savat bo'sh" }, { status: 400 });
+      return NextResponse.json({ error: "Savat bo‘sh" }, { status: 400 });
     }
     if (!["courier", "pickup"].includes(payload.delivery_type) || !["cash", "card"].includes(payload.payment_method)) {
-      return NextResponse.json({ error: "Yetkazish yoki to'lov usuli noto'g'ri" }, { status: 400 });
+      return NextResponse.json({ error: "Yetkazish yoki to‘lov usuli noto‘g‘ri" }, { status: 400 });
     }
     if (payload.items.some((item) => !(Number(item.qty) > 0))) {
-      return NextResponse.json({ error: "Miqdor noto'g'ri" }, { status: 400 });
+      return NextResponse.json({ error: "Miqdor noto‘g‘ri" }, { status: 400 });
     }
     if (payload.note != null && (typeof payload.note !== "string" || payload.note.length > 500)) {
       return NextResponse.json({ error: "Izoh 500 belgidan oshmasin" }, { status: 400 });
@@ -42,7 +42,7 @@ export async function POST(request: Request) {
     if (error instanceof StorefrontError && error.status >= 500) {
       console.error("Order failed in the ERP", error);
       return NextResponse.json(
-        { error: "Buyurtmani qabul qilishda xatolik. Birozdan so'ng qayta urinib ko'ring yoki do'konga qo'ng'iroq qiling." },
+        { error: "Buyurtmani qabul qilishda xatolik. Birozdan so‘ng qayta urinib ko‘ring yoki do‘konga qo‘ng‘iroq qiling." },
         { status: 502 },
       );
     }

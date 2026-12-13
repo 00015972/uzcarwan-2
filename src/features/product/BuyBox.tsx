@@ -13,7 +13,7 @@ import { commitQty, stepQty } from "@/lib/cart/quantity";
 import { useCart } from "@/lib/cart/useCart";
 import { isLowStock, type BuyOption } from "@/lib/materials/options";
 import { minQty, roundQty } from "@/lib/materials/units";
-import { fmtNumber, money } from "@/lib/storefront/currency";
+import { fmtNumber, som } from "@/lib/storefront/currency";
 import type { Product } from "@/lib/storefront/types";
 
 import styles from "./BuyBox.module.css";
@@ -47,7 +47,7 @@ export function BuyBox({ product, option, showStock }: { product: Product; optio
   return (
     <section className={styles.box} aria-label="Xarid">
       <div className={styles.priceRow}>
-        <Price amount={option.curPrice} currency={option.currency} original={option.originalPrice} alt={option.price} per={option.unit} size="xl" />
+        <Price amount={option.price} original={option.originalPrice} per={option.unit} size="xl" />
       </div>
 
       <p className={`${styles.stock} ${!option.inStock ? styles.out : low ? styles.low : ""}`}>
@@ -80,7 +80,7 @@ export function BuyBox({ product, option, showStock }: { product: Product; optio
           <dl className={styles.summary}>
             <div>
               <dt>Jami</dt>
-              <dd className={styles.total}>{money(option.curPrice * value, option.currency)}</dd>
+              <dd className={styles.total}>{som(option.price * value)}</dd>
             </div>
           </dl>
 

@@ -89,7 +89,7 @@
   /* Shape: soft cards, round swatches */
   --radius-xs: 4px;
   --radius-sm: 10px;
-  --radius-md: 14px;
+  --radius-md: 16px;
   --radius-lg: 20px;
   --radius-full: 999px;
 
@@ -108,7 +108,6 @@
   --container: 1280px;
   --gutter: clamp(16px, 3vw, 32px);
   --header-height: 76px;
-  --mobile-nav-height: 64px;
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -116,7 +115,12 @@
 
   /* Stacking */
   --z-header: 50;
-  --z-mobile-nav: 60;
   --z-dropdown: 70;
   --z-dialog: 100;
+}
+
+@media (max-width: 859px) {
+  :root {
+    --header-height: 62px;
+  }
 }

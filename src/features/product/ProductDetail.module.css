@@ -1,57 +1,37 @@
 .detail {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
 }
 
 .media {
   justify-self: center;
   width: 100%;
-  min-width: 0;
-  max-width: 540px;
-}
-
-.info {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-  min-width: 0;
-}
-
-.titleBlock {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.category {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-accent-ink);
+  max-width: 460px;
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.875rem);
+  font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem);
   font-weight: var(--weight-heavy);
-  line-height: 1.1;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
   color: var(--color-accent);
 }
 
+.sku {
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .sizes {
-  display: grid;
-  gap: var(--space-2);
+  margin-top: var(--space-6);
 }
 
 .sizesLabel {
-  font-size: var(--text-xs);
+  margin-bottom: var(--space-3);
   font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-muted);
 }
 
 .sizes ul {
@@ -61,40 +41,40 @@
 }
 
 .size {
-  display: inline-grid;
-  place-items: center;
-  min-width: 72px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 52px;
   height: 44px;
-  padding: 0 var(--space-4);
-  border: 1.5px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
+  padding-inline: 14px;
+  border-radius: 9px;
   background: var(--color-surface);
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: var(--weight-bold);
-  transition: border-color var(--duration) var(--ease);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
 }
 
 .size:hover {
-  border-color: var(--color-ink);
+  background: var(--color-surface-sunken);
 }
 
 .size[aria-current="page"] {
-  border-color: var(--color-ink);
-  background: var(--color-ink);
-  color: var(--color-on-dark);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
-.sku {
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-  font-variant-numeric: tabular-nums;
+.buy,
+.about {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+  min-width: 0;
 }
 
 .unavailable {
   padding: var(--space-4);
   border-radius: var(--radius-sm);
-  background: var(--color-surface-muted);
+  background: var(--color-surface);
 }
 
 /* A gold-tinted card, the calculator's colour across the site. */
@@ -133,7 +113,7 @@
 }
 
 .subheading {
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
   font-family: var(--font-display);
   font-size: var(--text-xl);
   font-weight: var(--weight-bold);
@@ -145,27 +125,37 @@
   white-space: pre-line;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 860px) {
   .detail {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-    /* The last row takes the photo's extra height, so the text stays together. */
-    grid-template-rows: auto auto 1fr;
-    gap: 0 var(--space-10);
+    grid-template-columns: minmax(0, 1fr) 400px;
+    grid-template-rows: auto 1fr;
+    gap: var(--space-8) var(--space-12);
     align-items: start;
   }
-  .media {
+  .buy {
+    grid-column: 2;
+    grid-row: 1 / span 2;
     position: sticky;
-    top: calc(var(--header-height) + var(--space-6));
+    top: calc(var(--header-height) + var(--space-5));
+  }
+  .head,
+  .about {
+    grid-column: 1;
+  }
+  .withPhoto {
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    gap: var(--space-6) var(--space-12);
+  }
+  .withPhoto .media {
     grid-column: 1;
     grid-row: 1 / -1;
   }
-  .info,
-  .specs,
-  .about {
+  .withPhoto .head,
+  .withPhoto .buy,
+  .withPhoto .about {
+    position: static;
     grid-column: 2;
-  }
-  .specs,
-  .about {
-    margin-top: var(--space-6);
+    grid-row: auto;
   }
 }

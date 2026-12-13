@@ -16,7 +16,7 @@ const TABS = [
   { key: "profile", label: "Hisobim" },
   { key: "sales", label: "Xaridlar" },
   { key: "orders", label: "Buyurtmalar" },
-  { key: "payments", label: "To'lovlar" },
+  { key: "payments", label: "To‘lovlar" },
 ] as const;
 type Tab = (typeof TABS)[number]["key"];
 
@@ -40,7 +40,7 @@ export function CustomerPortal({ customer, onLogout }: { customer: Customer; onL
     fetch(`/api/customer?code=${encodeURIComponent(code)}`)
       .then(async (response) => {
         const data = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(data.error || "Ma'lumot yuklanmadi");
+        if (!response.ok) throw new Error(data.error || "Ma’lumot yuklanmadi");
         return data as CustomerAccountResponse;
       })
       .then((data) => !cancelled && setResult({ code, data }))
@@ -82,7 +82,7 @@ export function CustomerPortal({ customer, onLogout }: { customer: Customer; onL
         </Button>
       </div>
 
-      <div className={styles.tabs} role="tablist" aria-label="Hisob bo'limlari">
+      <div className={styles.tabs} role="tablist" aria-label="Hisob bo‘limlari">
         {TABS.map((t) => (
           <button
             key={t.key}
@@ -117,7 +117,7 @@ export function CustomerPortal({ customer, onLogout }: { customer: Customer; onL
               ))}
             </div>
             <div className={`${styles.stat} ${(profile.credit ?? 0) > 0 || hasCurrencyBalance(profile.currency_advances) ? styles.credit : ""}`}>
-              <span className={styles.statLabel}>Ortiqcha to&apos;lov</span>
+              <span className={styles.statLabel}>Ortiqcha to‘lov</span>
               <strong className={styles.statValue}>{som(profile.credit || 0)}</strong>
               {Object.entries(profile.currency_advances ?? {}).map(([currency, amount]) => (
                 <span key={currency} className={styles.statExtra}>
@@ -136,7 +136,7 @@ export function CustomerPortal({ customer, onLogout }: { customer: Customer; onL
 
         {data && tab === "sales" &&
           (!data.sales?.length ? (
-            <Empty icon={<FileText size={28} aria-hidden />} text="Xaridlar yo'q" />
+            <Empty icon={<FileText size={28} aria-hidden />} text="Xaridlar yo‘q" />
           ) : (
             <ul className={styles.list}>
               {data.sales.map((s, i) => (
@@ -167,7 +167,7 @@ export function CustomerPortal({ customer, onLogout }: { customer: Customer; onL
                     <dl className={styles.settlement}>
                       <div><dt>Jami</dt><dd>{som(s.total || 0)}</dd></div>
                       {(s.payment_breakdown ?? []).map((payment, index) => <div key={index}><dt><span className={styles.method} data-method={payment.method}>{paymentLabel(payment.method)}</span></dt><dd>{som(payment.amount || 0)}</dd></div>)}
-                      {s.paid != null && <div><dt>To&apos;landi</dt><dd className={styles.paid}>{som(s.paid)}</dd></div>}
+                      {s.paid != null && <div><dt>To‘landi</dt><dd className={styles.paid}>{som(s.paid)}</dd></div>}
                       {(s.debt != null || s.debt_currency_amount != null) && <div className={styles.debtText}><dt>Qolgan qarz</dt><dd>{s.debt_currency && s.debt_currency_amount ? money(s.debt_currency_amount, s.debt_currency) : som(s.debt || 0)}</dd></div>}
                       {s.debt_currency && (s.debt_currency_amount ?? 0) > 0 && <div><dt>Qarz {s.debt_currency} da yozildi</dt><dd>{s.debt_rate != null && <>Kurs: {som(s.debt_rate)}</>}{s.debt != null && <> · ≈ {som(s.debt)}</>}</dd></div>}
                     </dl>
@@ -179,7 +179,7 @@ export function CustomerPortal({ customer, onLogout }: { customer: Customer; onL
 
         {data && tab === "orders" &&
           (!data.online_orders?.length ? (
-            <Empty icon={<Package size={28} aria-hidden />} text="Onlayn buyurtmalar yo'q" />
+            <Empty icon={<Package size={28} aria-hidden />} text="Onlayn buyurtmalar yo‘q" />
           ) : (
             <ul className={styles.list}>
               {data.online_orders.map((o, i) => {
@@ -202,7 +202,7 @@ export function CustomerPortal({ customer, onLogout }: { customer: Customer; onL
 
         {data && tab === "payments" &&
           (!data.payments?.length ? (
-            <Empty icon={<CreditCard size={28} aria-hidden />} text="To'lovlar yo'q" />
+            <Empty icon={<CreditCard size={28} aria-hidden />} text="To‘lovlar yo‘q" />
           ) : (
             <ul className={styles.list}>
               {data.payments.map((p, i) => (

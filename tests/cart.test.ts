@@ -1,10 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { addLine, revalidateCart, sanitizeStoredCart, setLineQty, stockProblems, toOrderItems, totalsInput } from "../src/lib/cart/lines.ts";
+import { addLine, cartTotal, lineTotal, revalidateCart, sanitizeStoredCart, setLineQty, stockProblems, toOrderItems } from "../src/lib/cart/lines.ts";
 import { commitQty, stepQty } from "../src/lib/cart/quantity.ts";
 import { productOptions } from "../src/lib/materials/options.ts";
-import { groupTotal } from "../src/lib/storefront/currency.ts";
 
 import { boxed, byWeight, product, vn20, yashilLarge } from "./fixtures.ts";
 
@@ -42,10 +41,11 @@ test("setting zero removes a line", () => {
   assert.deepEqual(setLineQty(cart, cart[0].key, 0), []);
 });
 
-test("USD and so'm lines are totalled side by side", () => {
+test("the cart is totalled in so‘m, dollar prices at the ERP's own rate", () => {
   let cart = addLine([], vn20, productOptions(vn20)[0], 2);
   cart = addLine(cart, yashilLarge, productOptions(yashilLarge)[0], 1);
-  assert.equal(groupTotal(totalsInput(cart)), "$38  +  92 820 so'm");
+  assert.equal(lineTotal(cart[0]), 459800);
+  assert.equal(cartTotal(cart), 552620);
 });
 
 test("revalidation follows new stock and drops sold-out lines", () => {

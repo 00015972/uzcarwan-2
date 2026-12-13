@@ -1,14 +1,17 @@
 import type { Product } from "../storefront/types";
 
+import { fold } from "../text.ts";
+
+import { placement } from "./departments.ts";
 import { productOptions, type BuyOption } from "./options.ts";
 import { unitKind } from "./units.ts";
 
 /**
- * What the shop sells, read from the product rows. The ERP sends no type,
- * colour or pack size for a paint, only a name typed by the shop
- * ("WEBER YASHIL 2.7KG", "WEBER VUNUTURINNI 20KG", "WEBER YAHTA LAK 2.3KG"),
- * so everything here is parsed from the ERP category (when the shop sets one)
- * and the name. Whatever can't be read is left null rather than guessed.
+ * The paint shelf, read from the product rows. The ERP sends no type, colour
+ * or pack size for a paint, only a name typed by the shop ("Вебер Кизил
+ * 2,7кг", "WEBER YAHTA LAK 2.3KG"), so everything here is parsed from the ERP
+ * category (when the shop sets one) and the name. Whatever can't be read is
+ * left null rather than guessed.
  */
 
 export type PaintKind = "emulsion" | "enamel" | "varnish";
@@ -34,21 +37,21 @@ export const PAINT_KINDS: PaintKindInfo[] = [
     id: "emulsion",
     label: "Emulsiya",
     title: "Akril emulsiya",
-    use: "Ichki devor va shiftlar uchun suvli bo'yoq",
+    use: "Ichki devor va shiftlar uchun suvli bo‘yoq",
     rate: { min: 0.15, max: 0.25, typical: 0.2 },
   },
   {
     id: "enamel",
     label: "Emal",
     title: "Alkid emal",
-    use: "Metall, yog'och va suvoq uchun, ichki va tashqi ishlarga",
+    use: "Metall, yog‘och va suvoq uchun, ichki va tashqi ishlarga",
     rate: { min: 0.1, max: 0.18, typical: 0.13 },
   },
   {
     id: "varnish",
     label: "Lak",
     title: "Yaxta laki",
-    use: "Yog'ochni namlik va quyoshdan himoya qiladi",
+    use: "Yog‘ochni namlik va quyoshdan himoya qiladi",
     rate: { min: 0.08, max: 0.12, typical: 0.1 },
   },
 ];
@@ -70,14 +73,19 @@ export function isPaintKind(value: unknown): value is PaintKind {
  * enamel before emulsion, so "akril emal" is an enamel.
  */
 const KIND_PATTERNS: [PaintKind, RegExp][] = [
-  ["varnish", /\blak(i)?\b|yaxta|yahta|лак/i],
-  ["enamel", /\bemal|эмал|\bpf\W?\d|пф\W?\d/i],
-  ["emulsion", /vunutur|vnutr|ichki|emuls|akril|fasad|naruj|внутр|эмульс|акрил|фасад/i],
+  ["varnish", /(^| )lak(i)?( |$)|yahta|yahda/],
+  ["enamel", /(^| )emal|(^| )pf\W?\d|(^| )115( |$)/],
+  ["emulsion", /vunutur|vnutr|ichki|emuls|akril|fasad|naruj/],
 ];
+
+/** Paint-shelf goods that are not a paint you can plan tins of. */
+const NOT_PAINT = /ayrazol|rastvor|rastvarit|razvavit|olif|grunt|gurunt|koler|zamaska|mastika|praymer|prymer|bitum|butum|zolot|numeks|metalik/;
 
 function kindFromText(text: string | null | undefined): PaintKind | null {
   if (!text) return null;
-  return KIND_PATTERNS.find(([, pattern]) => pattern.test(text))?.[0] ?? null;
+  const folded = fold(text);
+  if (NOT_PAINT.test(folded)) return null;
+  return KIND_PATTERNS.find(([, pattern]) => pattern.test(folded))?.[0] ?? null;
 }
 
 /* ------------------------------------------------------------------ */
@@ -92,43 +100,51 @@ export interface PaintColor {
   hex: string;
 }
 
-/** Words the shop may type for a colour, Uzbek first, then Russian and English. */
+/** Words for each colour, `fold`ed: Uzbek, Russian and English, with the spellings found in the ERP. */
 const COLORS: (PaintColor & { words: string[] })[] = [
-  { id: "oq", label: "Oq", hex: "#f6f6f2", words: ["oq", "белый", "белая", "white", "beliy", "belaya"] },
-  { id: "qora", label: "Qora", hex: "#1c1d1c", words: ["qora", "черный", "чёрный", "черная", "black", "cherniy", "chernaya"] },
-  { id: "kok", label: "Ko'k", hex: "#1f4f9e", words: ["ko'k", "kok", "siniy", "sinyaya", "синий", "синяя", "blue"] },
-  { id: "havorang", label: "Havorang", hex: "#4fa3d9", words: ["havorang", "moviy", "goluboy", "голубой", "голубая"] },
-  { id: "yashil", label: "Yashil", hex: "#2f9a3c", words: ["yashil", "zeleniy", "zelenaya", "зеленый", "зелёный", "зеленая", "green"] },
-  { id: "qizil", label: "Qizil", hex: "#c62a2a", words: ["qizil", "krasniy", "krasnaya", "красный", "красная", "red"] },
-  { id: "sariq", label: "Sariq", hex: "#f2c318", words: ["sariq", "jeltiy", "jeltaya", "желтый", "жёлтый", "желтая", "yellow"] },
-  { id: "jigarrang", label: "Jigarrang", hex: "#6b3f22", words: ["jigarrang", "qo'ng'ir", "qongir", "korichneviy", "коричневый", "коричневая", "brown"] },
-  { id: "kulrang", label: "Kulrang", hex: "#8b8f92", words: ["kulrang", "seriy", "seraya", "серый", "серая", "grey", "gray"] },
-  { id: "bej", label: "Bej", hex: "#d9c4a0", words: ["bej", "bejeviy", "бежевый", "бежевая", "beige"] },
-  { id: "kumush", label: "Kumush", hex: "#b9bdc1", words: ["kumush", "serebristiy", "серебристый", "серебристая", "silver"] },
+  { id: "oq", label: "Oq", hex: "#f6f6f2", words: ["ok", "beliy", "belaya", "vhite"] },
+  { id: "qora", label: "Qora", hex: "#1c1d1c", words: ["kora", "cherniy", "chyorniy", "chernaya", "blak"] },
+  { id: "kok", label: "Ko‘k", hex: "#1f4f9e", words: ["kuk", "kok", "siniy", "sinyaya", "blue"] },
+  { id: "havorang", label: "Havorang", hex: "#7fb8e0", words: ["havorang", "moviy", "goluboy", "golubaya"] },
+  { id: "yashil", label: "Yashil", hex: "#1f7a3f", words: ["yashil", "zeleniy", "zelyoniy", "zelenaya", "gren"] },
+  { id: "bordo", label: "Bordo", hex: "#6f1a2b", words: ["bordo", "bordoviy", "bordaviy", "vishnya"] },
+  { id: "qizil", label: "Qizil", hex: "#c9231f", words: ["kizil", "krasniy", "krasnaya", "red"] },
+  { id: "sariq", label: "Sariq", hex: "#f2c21a", words: ["sarik", "jeltiy", "jyoltiy", "jeltaya", "yelov"] },
+  { id: "polovoy", label: "Polovoy", hex: "#b0612b", words: ["polovoy", "palavoy"] },
+  { id: "shokolad", label: "Shokolad", hex: "#4b2c20", words: ["shokolad", "shokolat", "shakalad"] },
+  { id: "jigarrang", label: "Jigarrang", hex: "#6b3f22", words: ["jigarang", "kungir", "korichneviy", "korichnevaya", "brovn"] },
+  { id: "antratsit", label: "Antratsit", hex: "#3c4348", words: ["antrasit", "antrosit"] },
+  { id: "kulrang", label: "Kulrang", hex: "#9aa0a6", words: ["kulrang", "seriy", "seraya", "grey", "gray"] },
+  { id: "bej", label: "Bej", hex: "#d9c4a0", words: ["bej", "bejeviy", "bejevaya", "beige"] },
+  { id: "kumush", label: "Kumush", hex: "#b9bdc1", words: ["kumush", "serebristiy", "serebristaya", "serebro", "silver"] },
 ];
 
 /** Two-word colours, matched on the whole name before single words. */
 const PHRASE_COLORS: [RegExp, PaintColor][] = [
-  [/to'q\s*sariq|apelsin|oranj|оранж|orange/, { id: "toq-sariq", label: "To'q sariq", hex: "#ee7b1b" }],
+  [/tuk sarik|apelsin|oranj|orange|arandjiviy|aranjiviy/, { id: "toq-sariq", label: "To‘q sariq", hex: "#ee7b1b" }],
+  [/antrasit/, { id: "antratsit", label: "Antratsit", hex: "#3c4348" }],
 ];
 
-/** Lowercase with every apostrophe form ('‘’ʻʼ`) as a plain one. */
-function normalize(text: string): string {
-  return text.toLowerCase().replace(/[‘’ʻʼ`´]/g, "'");
-}
+const bare = ({ id, label, hex }: PaintColor): PaintColor => ({ id, label, hex });
 
 export function colorFromName(name: string): PaintColor | null {
-  const text = normalize(name);
+  const text = fold(name);
   for (const [pattern, color] of PHRASE_COLORS) if (pattern.test(text)) return color;
-  const words = new Set(text.split(/[^a-zа-яё0-9']+/i).map((w) => w.replace(/^'+|'+$/g, "")));
+  const words = new Set(text.split(/[^a-z0-9]+/));
   const found = COLORS.find((c) => c.words.some((w) => words.has(w)));
-  return found ? { id: found.id, label: found.label, hex: found.hex } : null;
+  return found ? bare(found) : null;
+}
+
+/** Whether one word of a name is a colour, for telling shades of one paint apart. */
+export function isColorWord(word: string): boolean {
+  const text = fold(word);
+  return COLORS.some((c) => c.words.includes(text)) || PHRASE_COLORS.some(([pattern]) => pattern.test(text));
 }
 
 export function colorById(id: string | null | undefined): PaintColor | null {
   if (!id) return null;
   const color = COLORS.find((c) => c.id === id) ?? PHRASE_COLORS.map(([, c]) => c).find((c) => c.id === id);
-  return color ? { id: color.id, label: color.label, hex: color.hex } : null;
+  return color ? bare(color) : null;
 }
 
 /* ------------------------------------------------------------------ */
@@ -180,13 +196,16 @@ export function paintInfo(p: Product): PaintInfo {
   const hit = cache.get(p);
   if (hit) return hit;
   const color = colorFromName(p.name);
-  // An ERP category the shop named ("Emal", "Lak") wins over the product name.
-  const kind =
-    kindFromText(p.category_name) ??
-    kindFromText(p.category_parent_name) ??
-    kindFromText(p.name) ??
-    // Tins sold by colour with no other word are enamels in this shop.
-    (color ? "enamel" : null);
+  // A "lak" brush or a "kuk" hose isn't a paint: only the paint shelf has kinds.
+  const paint = placement(p).department === "boyoq";
+  const kind = !paint
+    ? null
+    : // An ERP category the shop named ("Emal", "Lak") wins over the product name.
+      (kindFromText(p.category_name) ??
+      kindFromText(p.category_parent_name) ??
+      kindFromText(p.name) ??
+      // Weber tins sold by colour with no other word are enamels.
+      (color && /^veber|^komf/.test(fold(p.name)) && !NOT_PAINT.test(fold(p.name)) ? "enamel" : null));
   const series = seriesName(p.name);
   const info: PaintInfo = { kind, color, packKg: packKgFromName(p.name), series, seriesKey: series.toLowerCase() };
   cache.set(p, info);

@@ -1,5 +1,5 @@
 /**
- * The brand shown on the site. The ERP still names the store "Surxon Weber",
+ * The brand shown on the site. The ERP names the store "2-UZCARWAN",
  * so the visible name, page titles and logo come from here, not the API.
  */
 export const BRAND = {

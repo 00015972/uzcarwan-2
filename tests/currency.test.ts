@@ -22,9 +22,9 @@ test("the dollar rate is read off the ERP's dollar prices", () => {
 test("the total follows the currency the customer pays in", () => {
   let cart = addLine([], vn20, productOptions(vn20)[0], 2); // $19 = 229 900 so'm each
   cart = addLine(cart, lak, productOptions(lak)[0], 1); // 103 530 so'm
-  assert.equal(payTotal(cart, "UZS", 12100), "563 330 so'm");
+  assert.equal(payTotal(cart, "UZS", 12100), "563 330 so‘m");
   assert.equal(payTotal(cart, "USD", 12100), "$46.56");
-  assert.equal(payTotal(cart, "MIX", 12100), "$38  +  103 530 so'm");
+  assert.equal(payTotal(cart, "MIX", 12100), "$38  +  103 530 so‘m");
 });
 
 test("only prices the rate was applied to are marked converted", () => {

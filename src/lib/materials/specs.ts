@@ -1,6 +1,7 @@
 import { fmtNumber } from "../storefront/currency.ts";
 import type { Product } from "../storefront/types";
 
+import { departmentById, placement } from "./departments.ts";
 import { productOptions, type BuyOption } from "./options.ts";
 import { coverage, formatKg, kindInfo, paintInfo } from "./paint.ts";
 
@@ -23,16 +24,20 @@ function attributeLabel(key: string): string {
  * what can be read reliably from the name. A row is left out when its value
  * is unknown; the one estimate (coverage) says so.
  */
-export function productSpecs(p: Product, option: BuyOption, categoryLabel: string | null): SpecRow[] {
+export function productSpecs(p: Product, option: BuyOption): SpecRow[] {
   const rows: SpecRow[] = [];
   const { kind, color, packKg } = paintInfo(p);
   const type = kindInfo(kind);
 
-  if (option.sku) rows.push({ label: "Artikul", value: option.sku });
-  if (type) rows.push({ label: "Turi", value: type.title });
-  if (categoryLabel) rows.push({ label: "Bo'lim", value: categoryLabel });
-  if (color) rows.push({ label: "Rangi", value: color.label, swatch: color.hex });
-  if (packKg) rows.push({ label: "Qadoq", value: formatKg(packKg) });
+  const { department, type: typeId, brand } = placement(p);
+  const shelf = departmentById(department)!;
+  const typeLabel = type?.title ?? shelf.types.find((t) => t.id === typeId)?.label;
+
+  rows.push({ label: "Bo‘lim", value: shelf.title });
+  if (typeLabel) rows.push({ label: "Turi", value: typeLabel });
+  if (brand) rows.push({ label: "Brend", value: brand });
+  if (color && department === "boyoq") rows.push({ label: "Rangi", value: color.label, swatch: color.hex });
+  if (packKg && department === "boyoq") rows.push({ label: "Qadoq", value: formatKg(packKg) });
 
   const options = productOptions(p);
   const units = [...new Map(options.filter((o) => !o.variantId).map((o) => [o.key, o])).values()];

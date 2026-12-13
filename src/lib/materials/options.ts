@@ -34,7 +34,7 @@ export interface BuyOption {
   image: string;
   /** In so'm. */
   price: number;
-  /** In `currency`, like `curPrice`; null when not discounted. */
+  /** The so'm price before a discount; null when not discounted. */
   originalPrice: number | null;
   /** Empty means so'm. */
   currency: string;
@@ -56,6 +56,13 @@ export function baseUnit(p: Product): ProductUnit | undefined {
 function unitStock(stock: number, multiplier: number, decimal: boolean): number {
   if (!Number.isFinite(stock)) return Infinity;
   return Math.max(0, roundQty(stock / (multiplier || 1), decimal));
+}
+
+/** The price before a discount in so'm, taken over the row's own rate when the ERP only sends it in dollars. */
+function originalSom(row: Pick<ProductUnit, "price" | "original_price" | "cur_price" | "cur_original_price">): number | null {
+  if (row.original_price != null) return row.original_price;
+  if (row.cur_original_price == null || !(row.cur_price > 0)) return null;
+  return Math.round((row.cur_original_price / row.cur_price) * row.price);
 }
 
 export function productOptions(p: Product): BuyOption[] {
@@ -82,7 +89,7 @@ export function productOptions(p: Product): BuyOption[] {
         sku: v.sku || p.sku,
         image: v.image || p.image,
         price: v.price,
-        originalPrice: v.currency ? v.cur_original_price : (v.cur_original_price ?? v.original_price),
+        originalPrice: originalSom(v),
         currency: v.currency || "",
         curPrice: v.cur_price ?? v.price,
         stock,
@@ -113,7 +120,7 @@ export function productOptions(p: Product): BuyOption[] {
       sku: p.sku,
       image: p.image,
       price: u.price,
-      originalPrice: u.currency ? (u.cur_original_price ?? null) : (u.cur_original_price ?? u.original_price ?? null),
+      originalPrice: originalSom(u),
       currency: u.currency || "",
       curPrice: u.cur_price ?? u.price,
       stock,
@@ -129,25 +136,6 @@ export function defaultOption(options: BuyOption[], key?: string | null): BuyOpt
 
 export function isOutOfStock(p: Product): boolean {
   return !productOptions(p).some((o) => o.inStock);
-}
-
-/**
- * The cheapest option per currency, so unlike currencies are never compared,
- * and whether prices differ ("56 000 so'm dan").
- */
-export function optionPriceGroups(options: BuyOption[]): { option: BuyOption; varies: boolean }[] {
-  const available = options.filter((o) => o.inStock);
-  const groups = new Map<string, BuyOption[]>();
-  for (const option of available.length ? available : options) {
-    const key = option.currency || "UZS";
-    groups.set(key, [...(groups.get(key) ?? []), option]);
-  }
-  return [...groups.values()].map((group) => ({
-    option: group.reduce((min, next) => (next.curPrice < min.curPrice ? next : min)),
-    // Unit options differ in price because they differ in size; only
-    // variants of one unit are a genuine "from" price.
-    varies: new Set(group.map((o) => o.curPrice)).size > 1,
-  }));
 }
 
 /** A handful left: worth flagging on cards and the buy box. */

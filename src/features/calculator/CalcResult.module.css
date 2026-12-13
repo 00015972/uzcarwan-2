@@ -78,11 +78,13 @@
 
 .thumb {
   position: relative;
+  display: grid;
+  place-items: center;
   width: 56px;
   height: 56px;
   overflow: hidden;
   border-radius: var(--radius-xs);
-  background: var(--color-photo);
+  background: var(--color-gold-tint);
 }
 
 .fitText {

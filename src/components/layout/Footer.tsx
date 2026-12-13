@@ -2,12 +2,12 @@ import Link from "next/link";
 
 import { Container } from "@/components/ui/Container";
 import { STORE_CONTACT, telHref } from "@/config/store";
-import type { PaintKindInfo } from "@/lib/materials/paint";
+import type { DepartmentSummary } from "@/lib/storefront/catalog";
 
 import styles from "./Footer.module.css";
 import { Logo } from "./Logo";
 
-export function Footer({ storeName, organization, kinds }: { storeName: string; organization: string; kinds: PaintKindInfo[] }) {
+export function Footer({ storeName, organization, departments }: { storeName: string; organization: string; departments: DepartmentSummary[] }) {
   const { phones, address, landmark, hours, deliveryArea } = STORE_CONTACT;
   const hasContact = phones.length > 0 || address || hours;
 
@@ -20,7 +20,7 @@ export function Footer({ storeName, organization, kinds }: { storeName: string; 
             <Logo height={96} blend />
           </p>
           <p className={styles.text}>
-            Bo&apos;yoq, emal va laklar onlayn do&apos;koni. Narxlar va qoldiq do&apos;kon tizimidan to&apos;g&apos;ridan-to&apos;g&apos;ri olinadi.
+            Qurilish va xo‘jalik mollari
           </p>
           {hasContact && (
             <ul className={styles.contact}>
@@ -42,13 +42,13 @@ export function Footer({ storeName, organization, kinds }: { storeName: string; 
           )}
         </div>
 
-        {kinds.length > 0 && (
+        {departments.length > 0 && (
           <div>
-            <p className={styles.heading}>Turlari</p>
-            <ul className={styles.links}>
-              {kinds.map((k) => (
-                <li key={k.id}>
-                  <Link href={`/catalog?kind=${k.id}`}>{k.title}</Link>
+            <p className={styles.heading}>Bo‘limlar</p>
+            <ul className={styles.departments}>
+              {departments.map((d) => (
+                <li key={d.id}>
+                  <Link href={`/catalog?d=${d.id}`}>{d.title}</Link>
                 </li>
               ))}
             </ul>
@@ -62,7 +62,7 @@ export function Footer({ storeName, organization, kinds }: { storeName: string; 
               <Link href="/catalog">Katalog</Link>
             </li>
             <li>
-              <Link href="/calculator">Bo&apos;yoq kalkulyatori</Link>
+              <Link href="/calculator">Bo‘yoq kalkulyatori</Link>
             </li>
             <li>
               <Link href="/cart">Savat</Link>

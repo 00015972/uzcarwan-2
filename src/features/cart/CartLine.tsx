@@ -3,12 +3,15 @@
 import { Trash2 } from "lucide-react";
 import Link from "next/link";
 
+import { DepartmentIcon } from "@/components/ui/DepartmentIcon";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { Stepper } from "@/components/ui/Stepper";
 import { lineTotal } from "@/lib/cart/lines";
 import { commitQty, stepQty } from "@/lib/cart/quantity";
 import type { CartItem } from "@/lib/cart/types";
-import { fmtNumber, money } from "@/lib/storefront/currency";
+import { departmentFromName } from "@/lib/materials/departments";
+import { fmtNumber, som } from "@/lib/storefront/currency";
+import { isRenderableImageUrl } from "@/lib/storefront/images";
 
 import styles from "./CartLine.module.css";
 
@@ -23,7 +26,7 @@ export function CartLine({ item, onQty, onRemove }: { item: CartItem; onQty: (qt
   return (
     <li className={styles.line}>
       <Link href={href} className={styles.media} tabIndex={-1} aria-hidden>
-        <SafeImage src={item.image} alt="" sizes="88px" />
+        {isRenderableImageUrl(item.image) ? <SafeImage src={item.image} alt="" sizes="72px" /> : <DepartmentIcon id={departmentFromName(item.name)} size={36} />}
       </Link>
 
       <div className={styles.info}>
@@ -33,7 +36,7 @@ export function CartLine({ item, onQty, onRemove }: { item: CartItem; onQty: (qt
         <p className={styles.meta}>
           {item.option_label && <span className={styles.option}>{item.option_label}</span>}
           <span>
-            {money(item.cur_price, item.currency)} / {item.unit}
+            {som(item.price)} / {item.unit}
           </span>
         </p>
       </div>
@@ -53,8 +56,8 @@ export function CartLine({ item, onQty, onRemove }: { item: CartItem; onQty: (qt
             if (next != null) onQty(next);
           }}
         />
-        <strong className={styles.total}>{money(lineTotal(item), item.currency)}</strong>
-        <button type="button" className={styles.remove} onClick={onRemove} aria-label={`${item.name}: savatdan o'chirish`}>
+        <strong className={styles.total}>{som(lineTotal(item))}</strong>
+        <button type="button" className={styles.remove} onClick={onRemove} aria-label={`${item.name}: savatdan o‘chirish`}>
           <Trash2 size={18} aria-hidden />
         </button>
       </div>

@@ -7,7 +7,7 @@ export default function Loading() {
     <Container className={styles.page} aria-busy="true" aria-label="Yuklanmoqda">
       <div className={styles.title} />
       <div className={styles.grid}>
-        {Array.from({ length: 8 }, (_, i) => (
+        {Array.from({ length: 5 }, (_, i) => (
           <div key={i} className={styles.card} />
         ))}
       </div>

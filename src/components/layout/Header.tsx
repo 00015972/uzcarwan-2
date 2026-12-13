@@ -5,29 +5,29 @@ import { Container } from "@/components/ui/Container";
 import { CartButton } from "./CartButton";
 import styles from "./Header.module.css";
 import { Logo } from "./Logo";
-import { AccountLink, CalculatorLink, CatalogButton, SearchTrigger } from "./NavActions";
+import { AccountLink, DepartmentsButton, SearchTrigger } from "./NavActions";
 import { SearchBox } from "./SearchBox";
 
-/** Sticky white header over a gold rule: logo, catalog, search and actions. */
+/**
+ * Sticky white bar. Desktop: logo, departments, the search field, account and
+ * cart. Phones: menu, logo, a search button and the cart; the rest is in the
+ * menu.
+ */
 export function Header({ storeName }: { storeName: string }) {
   return (
     <header className={styles.header}>
       <Container className={styles.inner}>
+        <DepartmentsButton className={styles.departments} labelClassName={styles.departmentsLabel} />
         <Link href="/" className={styles.brand} aria-label={`${storeName}, bosh sahifa`}>
-          <Logo height={56} priority decorative className={styles.logo} />
+          <Logo height={60} priority decorative className={styles.logo} />
         </Link>
-
-        <CatalogButton className={styles.catalog} />
-
         <div className={styles.search}>
           <SearchBox />
         </div>
-
         <nav className={styles.actions} aria-label="Foydalanuvchi">
-          <SearchTrigger className={styles.mobileOnly} />
-          <CalculatorLink className={`${styles.action} ${styles.desktopOnly}`} labelClassName={styles.actionLabel} />
-          <AccountLink className={`${styles.action} ${styles.desktopOnly}`} labelClassName={styles.actionLabel} />
-          <CartButton className={styles.action} labelClassName={styles.actionLabel} />
+          <SearchTrigger className={styles.searchButton} />
+          <AccountLink className={styles.account} />
+          <CartButton className={styles.cart} />
         </nav>
       </Container>
     </header>

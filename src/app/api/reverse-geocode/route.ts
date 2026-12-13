@@ -6,7 +6,7 @@ export async function GET(request: Request) {
   const lng = Number(params.get("lng"));
 
   if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
-    return NextResponse.json({ error: "Koordinata noto'g'ri" }, { status: 400 });
+    return NextResponse.json({ error: "Koordinata noto‘g‘ri" }, { status: 400 });
   }
 
   try {

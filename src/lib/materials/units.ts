@@ -54,7 +54,7 @@ export function unitLabel(name: string | null | undefined): string {
     case "piece":
       return "dona";
     case "m":
-      return "m";
+      return "metr";
     case "m2":
       return "m²";
     case "m3":

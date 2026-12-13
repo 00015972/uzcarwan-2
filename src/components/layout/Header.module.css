@@ -2,146 +2,137 @@
   position: sticky;
   top: 0;
   z-index: var(--z-header);
-  background: rgb(255 255 255 / 96%);
-  backdrop-filter: saturate(1.2) blur(10px);
-  border-bottom: 3px solid var(--rule);
-  color: var(--color-ink);
+  background: var(--color-surface);
+  box-shadow: 0 1px 0 var(--color-border);
 }
 
 .inner {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: 6px;
   height: var(--header-height);
 }
 
 .brand {
-  display: flex;
-  align-items: center;
   flex-shrink: 0;
-  min-width: 0;
+  margin-right: auto;
 }
 
 .logo {
   width: auto;
-  height: 56px;
-}
-
-.catalog {
-  display: none;
-  align-items: center;
-  gap: var(--space-2);
   height: 46px;
-  padding: 0 var(--space-4);
-  border-radius: var(--radius-sm);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  font-family: var(--font-display);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-bold);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  flex-shrink: 0;
-  transition: background var(--duration) var(--ease);
 }
 
-.catalog:hover {
-  background: var(--color-accent-hover);
+.departments {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 44px;
+  height: 44px;
+  margin-left: -10px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-bold);
+}
+
+.departmentsLabel {
+  display: none;
 }
 
 .search {
   display: none;
-  flex: 1;
-  min-width: 0;
-}
-
-/* The search field is a sand pill on the white bar. */
-.search input {
-  border-color: transparent;
-  background: var(--color-bg);
-}
-
-.search input:focus {
-  border-color: var(--color-accent);
-  background: var(--color-surface);
 }
 
 .actions {
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  margin-left: auto;
 }
 
-.action {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  min-width: 44px;
-  min-height: 44px;
-  justify-content: center;
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-sm);
-  color: var(--color-ink);
-  transition: color var(--duration) var(--ease), background var(--duration) var(--ease);
-}
-
-.action:hover,
-.action[aria-current="page"] {
-  color: var(--color-accent);
-  background: var(--color-accent-soft);
-}
-
-.actionLabel {
-  display: none;
-  font-family: var(--font-display);
-  font-size: var(--text-2xs);
-  font-weight: var(--weight-bold);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.mobileOnly {
+.searchButton {
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  color: var(--color-ink);
+  border-radius: var(--radius-sm);
 }
 
-.desktopOnly {
+.account {
   display: none;
 }
 
-@media (min-width: 768px) {
-  .catalog,
-  .search {
-    display: flex;
+.cart {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-gold);
+  color: var(--color-on-gold);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
+  transition: background var(--duration) var(--ease);
+}
+
+.cart:hover {
+  background: var(--color-gold-hover);
+}
+
+@media (min-width: 860px) {
+  .inner {
+    gap: var(--space-5);
   }
-  .mobileOnly {
+  .brand {
+    order: -1;
+    margin-right: 0;
+  }
+  .logo {
+    height: 60px;
+  }
+  .departments {
+    width: auto;
+    height: 48px;
+    margin-left: 0;
+    padding-inline: 18px;
+    background: var(--color-gold-tint);
+  }
+  .departments:hover {
+    background: var(--color-gold-light);
+  }
+  .departmentsLabel {
+    display: inline;
+  }
+  .search {
+    display: block;
+    flex: 1;
+    min-width: 0;
+  }
+  .searchButton {
     display: none;
   }
-  .desktopOnly {
+  .account {
     display: flex;
+    align-items: center;
+    max-width: 180px;
+    height: 48px;
+    padding-inline: 14px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: var(--weight-bold);
   }
-  .action {
-    min-width: 76px;
+  .account:hover,
+  .account[aria-current="page"] {
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
   }
-  .actionLabel {
-    display: block;
-  }
-}
-
-@media (max-width: 767px) {
-  .logo {
-    height: 46px;
-  }
-}
-
-@media (max-width: 380px) {
-  .logo {
-    height: 38px;
+  .cart {
+    height: 48px;
+    padding-inline: var(--space-5);
   }
 }
