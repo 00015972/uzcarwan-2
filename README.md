@@ -1,6 +1,6 @@
-# UZCARWAN
+# UZCARWAN 2
 
-Online store for **UZCARWAN** (*Trade · Partnership · Prosperity*), a full
+Online store for **UZCARWAN 2** (*Trade · Partnership · Prosperity*), a full
 hardware and building-materials shop: nails and screws, paint, hand tools,
 electrical goods, plumbing and garden, drywall, dry mixes and more, some 1,590
 products. The shop is a tenant of the dukonline.uz ERP: products, prices,

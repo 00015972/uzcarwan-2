@@ -10,6 +10,9 @@ import { Logo } from "./Logo";
 export function Footer({ storeName, organization, departments }: { storeName: string; organization: string; departments: DepartmentSummary[] }) {
   const { phones, address, landmark, hours, deliveryArea } = STORE_CONTACT;
   const hasContact = phones.length > 0 || address || hours;
+  // The ERP's name is only worth adding when it says something the shop name doesn't.
+  const [shop, org] = [storeName.toUpperCase(), organization.toUpperCase()];
+  const showOrganization = org !== "" && !org.includes(shop) && !shop.includes(org);
 
   return (
     <footer className={styles.footer}>
@@ -85,7 +88,7 @@ export function Footer({ storeName, organization, departments }: { storeName: st
       <Container className={styles.bottom}>
         <span>
           © {new Date().getFullYear()} {storeName}
-          {organization && !organization.toUpperCase().includes(storeName.toUpperCase()) ? ` · ${organization}` : ""}
+          {showOrganization ? ` · ${organization}` : ""}
         </span>
       </Container>
     </footer>

@@ -3,7 +3,7 @@
  * so the visible name, page titles and logo come from here, not the API.
  */
 export const BRAND = {
-  name: "UZCARWAN",
+  name: "UZCARWAN 2",
   tagline: "Trade · Partnership · Prosperity",
 };
 
