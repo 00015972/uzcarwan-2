@@ -1,5 +1,6 @@
 import { SearchX } from "lucide-react";
 import type { Metadata } from "next";
+import { permanentRedirect } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { SetupNotice } from "@/components/layout/SetupNotice";
@@ -9,7 +10,7 @@ import { Container } from "@/components/ui/Container";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { DepartmentNav } from "@/features/catalog/DepartmentNav";
 import { FilterBar, type Tab } from "@/features/catalog/FilterBar";
-import { catalogHref, PAGE_ROWS, parseFilters, parseRows, type SearchParams } from "@/features/catalog/params";
+import { brandsOutOfOrder, catalogHref, PAGE_ROWS, parseFilters, parseRows, type SearchParams } from "@/features/catalog/params";
 import { getCustomerCode } from "@/lib/customer/session";
 import { departmentById } from "@/lib/materials/departments";
 import { toRow } from "@/lib/materials/rows";
@@ -35,6 +36,8 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
   const params = await searchParams;
   const filters = parseFilters(params);
   const rows = parseRows(params);
+  if (brandsOutOfOrder(params)) permanentRedirect(catalogHref(filters, {}, rows));
+
   const catalog = await getCatalogView(await getCustomerCode());
 
   if (!catalog.configured) {

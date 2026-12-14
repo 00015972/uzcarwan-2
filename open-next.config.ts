@@ -1,6 +1,5 @@
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
 
-// No incremental cache yet: the `revalidate` fetches in the storefront client
-// reach the ERP on every request. Add the R2 cache if that traffic becomes a
-// problem: https://opennext.js.org/cloudflare/caching
+// No incremental cache: the storefront client keeps ERP responses itself, in
+// memory and in KV (src/lib/storefront/swr-cache.ts).
 export default defineCloudflareConfig();

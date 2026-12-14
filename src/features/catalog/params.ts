@@ -1,4 +1,5 @@
 import { departmentById } from "@/lib/materials/departments";
+import { brandOrder } from "@/lib/storefront/brand-order";
 import { SORT_OPTIONS, type CatalogFilters, type SortKey } from "@/lib/storefront/catalog";
 
 export type SearchParams = Record<string, string | string[] | undefined>;
@@ -16,11 +17,20 @@ export function parseFilters(params: SearchParams): CatalogFilters {
   return {
     department: department?.id ?? null,
     type: department?.types.some((t) => t.id === type) ? type : null,
-    brands: first(params.b).split(",").map((b) => b.trim()).filter(Boolean),
+    brands: brandOrder(first(params.b).split(",")),
     query: first(params.q).trim(),
     inStockOnly: first(params.stock) === "1",
     sort: SORT_OPTIONS.some((o) => o.key === sort) ? sort : "default",
   };
+}
+
+/**
+ * Whether the address lists its brands in another order than our links do.
+ * Crawlers hold thousands of these; the page sends them to the one address.
+ */
+export function brandsOutOfOrder(params: SearchParams): boolean {
+  const raw = first(params.b);
+  return raw !== brandOrder(raw.split(",")).join(",");
 }
 
 /** How many rows to show: whole pages only. */
@@ -35,7 +45,7 @@ export function catalogHref(filters: CatalogFilters, patch: Partial<CatalogFilte
   const params = new URLSearchParams();
   if (next.department) params.set("d", next.department);
   if (next.type) params.set("t", next.type);
-  if (next.brands.length) params.set("b", next.brands.join(","));
+  if (next.brands.length) params.set("b", brandOrder(next.brands).join(","));
   if (next.query) params.set("q", next.query);
   if (next.inStockOnly) params.set("stock", "1");
   if (next.sort !== "default") params.set("sort", next.sort);

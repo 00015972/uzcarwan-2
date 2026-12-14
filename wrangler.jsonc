@@ -13,5 +13,7 @@
     // unique transformations a month). https://opennext.js.org/cloudflare/howtos/image
     "binding": "IMAGES"
   },
+  // The last good ERP responses, shared by every instance (src/lib/storefront/shared-cache.ts).
+  "kv_namespaces": [{ "binding": "STOREFRONT_CACHE", "id": "268dd3477d554f2abea052b34a3d393a" }],
   "observability": { "enabled": true }
 }

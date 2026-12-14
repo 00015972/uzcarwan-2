@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { stockProblems } from "@/lib/cart/lines";
-import { createOrder, getCatalog, StorefrontError } from "@/lib/storefront/client";
+import { createOrder, getLiveCatalog, StorefrontError } from "@/lib/storefront/client";
 import { errorResponse } from "@/lib/storefront/route-helpers";
 import type { OrderPayload } from "@/lib/storefront/types";
 
@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     // Over-stock lines are refused here: for a product without variants the
     // ERP has crashed on them (a bare 500) instead of saying what is wrong. If
     // the catalog cannot be read, the ERP's own check still applies.
-    const catalog = await getCatalog().catch(() => null);
+    const catalog = await getLiveCatalog().catch(() => null);
     const problems = catalog ? stockProblems(payload.items, catalog.results) : [];
     if (problems.length) {
       return NextResponse.json({ error: problems.join("\n") }, { status: 409 });

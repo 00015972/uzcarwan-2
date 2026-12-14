@@ -1,5 +1,9 @@
 import "server-only";
 
+import { after } from "next/server";
+
+import { kvStore } from "./shared-cache";
+import { createSwrCache } from "./swr-cache";
 import type {
   CatalogResponse,
   Customer,
@@ -47,8 +51,6 @@ export class StorefrontError extends Error {
 interface RequestOptions {
   method?: "GET" | "POST";
   body?: unknown;
-  /** Seconds to cache. `0` disables caching (writes, per-customer reads). */
-  revalidate?: number;
 }
 
 async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
@@ -59,7 +61,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
     );
   }
 
-  const { method = "GET", body, revalidate = 0 } = options;
+  const { method = "GET", body } = options;
 
   const res = await fetch(API_URL + path, {
     method,
@@ -69,8 +71,8 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
       "User-Agent": USER_AGENT,
     },
     body: body === undefined ? undefined : JSON.stringify(body),
-    cache: revalidate > 0 ? undefined : "no-store",
-    next: revalidate > 0 ? { revalidate } : undefined,
+    // Caching is ours (see `cached`), not the framework's.
+    cache: "no-store",
   });
 
   if (!res.ok) {
@@ -82,9 +84,39 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   return res.json() as Promise<T>;
 }
 
+const cache = createSwrCache();
+
+/** Runs work after the response is sent, so no page waits on it. */
+function inBackground(task: () => Promise<unknown>) {
+  try {
+    after(task);
+  } catch {
+    // Outside a request (a build step): just start it.
+    void task();
+  }
+}
+
+/**
+ * A shop-wide GET served from memory or KV, refreshed in the background once
+ * older than `freshSeconds`, so the ERP gets about one call a minute per
+ * Worker instance however many visitors (or crawlers) there are. After a quiet
+ * spell the first visitor gets the old copy, up to 6 hours old, and the next
+ * gets the new one.
+ */
+function cached<T>(path: string, freshSeconds: number) {
+  return cache.get<T>(path, () => request<T>(path), {
+    fresh: freshSeconds * 1000,
+    maxStale: 6 * 60 * 60 * 1000,
+    schedule: inBackground,
+    shared: kvStore,
+    // Often enough that a new instance finds a fresh copy and skips the ERP.
+    shareEvery: 60 * 1000,
+  });
+}
+
 /** Store name and display currency. */
 export function getStoreInfo() {
-  return request<StoreInfo>("/storefront/info/", { revalidate: 300 });
+  return cached<StoreInfo>("/storefront/info/", 300);
 }
 
 /**
@@ -93,10 +125,13 @@ export function getStoreInfo() {
  * which makes the response personal and therefore uncached.
  */
 export function getCatalog(customerCode?: string) {
-  const query = customerCode ? `?customer_code=${encodeURIComponent(customerCode)}` : "";
-  return request<CatalogResponse>(`/storefront/products/${query}`, {
-    revalidate: customerCode ? 0 : 60,
-  });
+  if (customerCode) return request<CatalogResponse>(`/storefront/products/?customer_code=${encodeURIComponent(customerCode)}`);
+  return cached<CatalogResponse>("/storefront/products/", 60);
+}
+
+/** The catalog as the ERP has it right now, for checking an order against real stock. */
+export function getLiveCatalog() {
+  return request<CatalogResponse>("/storefront/products/");
 }
 
 /** Exchanges a customer code printed in-store for the customer record. */
