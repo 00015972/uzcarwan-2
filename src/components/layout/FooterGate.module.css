@@ -1,0 +1,9 @@
+.navSpace {
+  height: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 860px) {
+  .navSpace {
+    display: none;
+  }
+}

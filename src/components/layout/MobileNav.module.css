@@ -1,0 +1,53 @@
+.nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--z-mobile-nav);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--color-faint);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* The active tab: orange text and a short orange bar along the top edge. */
+.item::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 22%;
+  right: 22%;
+  height: 3px;
+  background: transparent;
+}
+
+.item[aria-current="page"],
+.item[aria-pressed="true"] {
+  color: var(--color-accent-ink);
+}
+
+.item[aria-current="page"]::before,
+.item[aria-pressed="true"]::before {
+  background: var(--color-accent);
+}
+
+@media (min-width: 860px) {
+  .nav {
+    display: none;
+  }
+}

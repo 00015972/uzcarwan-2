@@ -1,17 +1,19 @@
 import { SetupNotice } from "@/components/layout/SetupNotice";
+import type { CardItem } from "@/components/product/ProductCard";
 import { Container } from "@/components/ui/Container";
+import { CalcBand } from "@/features/home/CalcBand";
 import { Departments } from "@/features/home/Departments";
 import { Hero } from "@/features/home/Hero";
 import { HowToOrder } from "@/features/home/HowToOrder";
-import { Section } from "@/features/home/Section";
-import { Shelf } from "@/features/home/Shelf";
-import { CableCard, NailCard, ShadeCard } from "@/features/home/SizeShowcase";
+import { ProductShelf } from "@/features/home/ProductShelf";
 import { getCustomerCode } from "@/lib/customer/session";
+import { placement } from "@/lib/materials/departments";
+import { departmentShelves, newArrivals } from "@/lib/materials/home";
 import { rowItem } from "@/lib/materials/rows";
-import { cableGroups, enamelShades, nailSizes, renovationLists } from "@/lib/materials/showcase";
 import { getCatalogView } from "@/lib/storefront/store";
+import type { Product } from "@/lib/storefront/types";
 
-import styles from "./page.module.css";
+const card = (p: Product): CardItem => ({ ...rowItem(p), department: placement(p).department });
 
 export default async function HomePage() {
   const { products, departments, configured, reason } = await getCatalogView(await getCustomerCode());
@@ -23,42 +25,23 @@ export default async function HomePage() {
     );
   }
 
-  const nails = nailSizes(products);
-  const cables = cableGroups(products);
-  const shades = enamelShades(products);
-  const lists = renovationLists(products);
+  const fresh = products.length >= 4 ? newArrivals(products) : [];
+  const shelves = departmentShelves(products, departments, { skip: fresh.slice(0, 4) });
+
+  // Sections are numbered in the order they show, whichever are left out.
+  let n = 0;
+  const next = () => ++n;
 
   return (
     <>
-      <Hero total={products.length} dune={departments.length > 0} />
-      {departments.length > 0 && <Departments departments={departments} />}
-
-      {(nails || cables || shades) && (
-        <Section
-          title="O‘lchamini ko‘rib tanlang"
-          lead={nails && cables ? "Mixlar va kabel kesimlari bir-biriga nisbatan haqiqiy o‘lchamda chizilgan." : undefined}
-        >
-          <div className={styles.showcase}>
-            {nails && <NailCard sizes={nails.map(({ mm, product }) => ({ mm, item: rowItem(product) }))} />}
-            <div className={styles.pair}>
-              {cables && <CableCard groups={cables.map((g) => ({ ...g, sizes: g.sizes.map(({ product, ...size }) => ({ ...size, item: rowItem(product) })) }))} />}
-              {shades && <ShadeCard shades={shades.map(({ color, product }) => ({ ...color, item: rowItem(product) }))} />}
-            </div>
-          </div>
-        </Section>
-      )}
-
-      {lists.length > 0 && (
-        <Section title="Ta’mirga kerak bo‘ladiganlar" href="/catalog" linkLabel="Butun katalog">
-          <div className={styles.shelves}>
-            {lists.map((list) => (
-              <Shelf key={list.department} department={departments.find((d) => d.id === list.department)!} products={list.products} />
-            ))}
-          </div>
-        </Section>
-      )}
-
-      <HowToOrder />
+      <Hero departments={departments.length} />
+      {departments.length > 0 && <Departments number={next()} departments={departments} />}
+      {fresh.length > 0 && <ProductShelf band number={next()} title="Yangi kelganlar" href="/catalog" tag="Yangi" items={fresh.map(card)} />}
+      {shelves.map(({ department, products: list }) => (
+        <ProductShelf key={department.id} number={next()} title={department.title} href={`/catalog?d=${department.id}`} items={list.map(card)} />
+      ))}
+      <CalcBand number={next()} />
+      <HowToOrder number={next()} />
     </>
   );
 }

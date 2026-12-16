@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 import type { DepartmentId } from "@/lib/materials/departments";
 
-/** The stroke that carries the gold in each icon; the rest is navy. */
-const G = "#c08f10";
+/** The stroke that carries the orange in each icon; the rest is ink. */
+const G = "#d9560f";
 
 const PATHS: Record<DepartmentId, ReactNode> = {
   boyoq: (

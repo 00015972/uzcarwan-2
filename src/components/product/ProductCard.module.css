@@ -1,0 +1,157 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--color-bg);
+}
+
+/* Packshots are on white, so a photo's frame is white too. */
+.photo {
+  background: var(--color-photo);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* With no photo, the department's icon stands in, greyed. */
+.placeholder {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
+.tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 3px 8px;
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+.name {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.name a:hover {
+  color: var(--color-accent-ink);
+}
+
+.price {
+  margin-top: auto;
+  color: var(--color-faint);
+  font-size: 0.8125rem;
+}
+
+.price strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: var(--weight-heavy);
+  line-height: 1;
+  color: var(--color-ink);
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 44px;
+  padding-inline: var(--space-2);
+  border: 2px solid var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background var(--duration) var(--ease), color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+
+.button:hover {
+  border-color: var(--color-accent-hover);
+  background: var(--color-accent-hover);
+}
+
+.outlined {
+  border-color: var(--color-ink);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.outlined:hover {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+}
+
+.inCart,
+.inCart:hover {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+}
+
+.out {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  border: 1px dashed var(--color-border-strong);
+  color: var(--color-faint);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 400px) {
+  .button {
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+  }
+  .button svg {
+    display: none;
+  }
+}
+
+@media (min-width: 860px) {
+  .body {
+    padding: var(--space-4);
+  }
+  .name {
+    font-size: 1rem;
+  }
+  .price strong {
+    font-size: 1.625rem;
+  }
+}

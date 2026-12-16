@@ -10,7 +10,7 @@
   font-family: var(--font-display);
   font-weight: var(--weight-heavy);
   font-variant-numeric: tabular-nums;
-  color: var(--color-accent);
+  color: var(--color-ink);
   white-space: nowrap;
 }
 

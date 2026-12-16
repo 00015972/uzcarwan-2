@@ -16,11 +16,10 @@ export function Footer({ storeName, organization, departments }: { storeName: st
 
   return (
     <footer className={styles.footer}>
-      <div className={styles.tape} aria-hidden />
       <Container className={styles.grid}>
         <div className={styles.about}>
           <p className={styles.name}>
-            <Logo height={96} blend />
+            <Logo height={90} />
           </p>
           <p className={styles.text}>
             Qurilish va xo‘jalik mollari

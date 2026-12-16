@@ -7,6 +7,8 @@
   border-radius: var(--radius-sm);
   font-family: var(--font-display);
   font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
   white-space: nowrap;
   transition:
     background var(--duration) var(--ease),
@@ -27,19 +29,19 @@
 .sm {
   height: 40px;
   padding: 0 var(--space-3);
-  font-size: var(--text-sm);
+  font-size: 0.9375rem;
 }
 
 .md {
   height: 44px;
   padding: 0 var(--space-5);
-  font-size: var(--text-sm);
+  font-size: 1rem;
 }
 
 .lg {
-  height: 54px;
+  height: 52px;
   padding: 0 var(--space-6);
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
 }
 
 .block {
@@ -55,16 +57,17 @@
   background: var(--color-accent-hover);
 }
 
-/* White with a gold edge, gold when hovered: the logo's two colours. */
+/* White with a heavy ink edge; ink when hovered. */
 .secondary {
+  border-width: 2px;
+  border-color: var(--color-ink);
   background: var(--color-surface);
-  border-color: var(--color-gold);
   color: var(--color-ink);
 }
 
 .secondary:hover:not(:disabled) {
-  background: var(--color-gold);
-  color: var(--color-on-gold);
+  background: var(--color-ink);
+  color: var(--color-on-dark);
 }
 
 .dark {

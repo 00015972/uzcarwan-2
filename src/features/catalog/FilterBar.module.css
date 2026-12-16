@@ -76,17 +76,17 @@
   width: 20px;
   height: 20px;
   border: 1.5px solid var(--color-faint);
-  border-radius: 5px;
+  border-radius: 0;
   background: var(--color-surface);
   color: transparent;
 }
 
 .check:hover .box {
-  border-color: var(--color-accent);
+  border-color: var(--color-accent-ink);
 }
 
 .check[aria-current="true"] .box {
-  border-color: var(--color-accent);
+  border-color: var(--color-accent-ink);
   background: var(--color-accent);
   color: var(--color-on-accent);
 }

@@ -24,7 +24,7 @@
 }
 
 .title a:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
 .hint {
@@ -51,7 +51,7 @@
   min-width: 44px;
   height: 44px;
   padding-inline: 13px;
-  border-radius: 9px;
+  border-radius: 0;
   background: var(--color-bg);
   font-size: 0.9375rem;
   font-weight: var(--weight-semibold);

@@ -86,6 +86,8 @@ export interface Product {
   /** ERP product class; empty for ordinary goods. */
   product_type: string;
   attributes: ProductAttributes;
+  /** When the product was added in the ERP (ISO 8601). */
+  created_at?: string;
 }
 
 export interface CatalogResponse {

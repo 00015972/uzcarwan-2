@@ -1,10 +1,12 @@
 import { createHash } from "node:crypto";
 
 import type { Metadata, Viewport } from "next";
-import { Inter, Montserrat } from "next/font/google";
+import { Barlow_Condensed, IBM_Plex_Sans } from "next/font/google";
 
 import { Footer } from "@/components/layout/Footer";
+import { FooterGate } from "@/components/layout/FooterGate";
 import { Header } from "@/components/layout/Header";
+import { MobileNav } from "@/components/layout/MobileNav";
 import { ShopOverlays } from "@/components/layout/ShopOverlays";
 import { ShopUiProvider } from "@/components/layout/ShopUi";
 import { CartSync } from "@/lib/cart/CartSync";
@@ -16,16 +18,16 @@ import { getCatalogView, getOrganization } from "@/lib/storefront/store";
 import "./globals.css";
 import styles from "./layout.module.css";
 
-/* Headings, prices and labels, like the logo's tagline. Cyrillic too: product names can reach headings. */
-const display = Montserrat({
-  variable: "--font-montserrat",
+/* Headings, prices, labels and buttons. It has no Cyrillic: the token stack falls back to Plex for that. */
+const display = Barlow_Condensed({
+  variable: "--font-barlow",
   weight: ["600", "700", "800"],
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  subsets: ["latin", "latin-ext"],
 });
 
-/* Body text and product names; Cyrillic because names typed into the ERP may use it. */
-const inter = Inter({
-  variable: "--font-inter",
+/* Body text and product names; Cyrillic because names typed into the ERP use it. */
+const plex = IBM_Plex_Sans({
+  variable: "--font-plex",
   subsets: ["latin", "latin-ext", "cyrillic"],
 });
 
@@ -54,14 +56,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const version = customerCode ? createHash("sha256").update(customerCode).digest("hex").slice(0, 12) : "";
 
   return (
-    <html lang="uz" className={`${display.variable} ${inter.variable}`}>
+    <html lang="uz" className={`${display.variable} ${plex.variable}`}>
       <body>
         <CatalogProvider departments={catalog.departments} total={catalog.products.length} showImages={catalog.showImages} showStock={catalog.showStock} version={version}>
           <ShopUiProvider>
             <CartSync />
             <Header storeName={BRAND.name} />
             <main className={styles.main}>{children}</main>
-            <Footer storeName={BRAND.name} organization={organization} departments={catalog.departments} />
+            <FooterGate>
+              <Footer storeName={BRAND.name} organization={organization} departments={catalog.departments} />
+            </FooterGate>
+            <MobileNav />
             <ShopOverlays />
           </ShopUiProvider>
         </CatalogProvider>

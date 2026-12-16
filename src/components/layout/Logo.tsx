@@ -4,8 +4,8 @@ import logo from "@/assets/brand/uzcarwan-logo.jpg";
 import { BRAND } from "@/config/store";
 
 /**
- * The UZCARWAN logo (camel caravan over a dune, the blue house, the
- * wordmark). The artwork is a JPG on white: on white it sits as it is; on the
+ * The UZCARWAN 2 logo (camel caravan over a dune, the blue house with the
+ * "2", the wordmark), also the home page banner. The artwork is a JPG on white: on white it sits as it is; on the
  * sand surfaces pass `blend` so its white background multiplies away.
  */
 export function Logo({
@@ -31,7 +31,9 @@ export function Logo({
       width={width}
       height={height}
       sizes={`${width}px`}
-      priority={priority}
+      // `priority` is deprecated in Next 16: above the fold, load at once and first.
+      loading={priority ? "eager" : undefined}
+      fetchPriority={priority ? "high" : undefined}
       className={className}
       // The JPG's "white" is slightly grey: lift it to pure white so multiply leaves no box.
       style={blend ? { mixBlendMode: "multiply", filter: "brightness(1.04) contrast(1.04)" } : undefined}

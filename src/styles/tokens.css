@@ -2,49 +2,53 @@
  * Design tokens: the only place colours, type, spacing, radii and shadows are
  * defined. Components read them through their own CSS Modules.
  *
- * Palette: the UZCARWAN logo ("Karvon" design). A warm sand ground, white
- * cards, royal blue for actions and headings, caravan gold for bands, rules
- * and badges. Gold is never used for text on light surfaces (it fails
- * contrast): text ON gold is navy ink, gold-tinted text uses `--color-gold-ink`.
+ * Palette: design A ("orange on concrete"). A light concrete ground, white
+ * blocks with square corners, ink text and one safety orange. Orange is a
+ * fill (buttons, bands, rules, badges) with ink text on it: white on this
+ * orange fails contrast. Orange as text is the darker `--color-accent-ink`.
+ * The old "gold" names are kept and point at the same orange family, so every
+ * component follows without renaming.
  */
 :root {
   /* Surfaces */
-  --color-bg: #f7f0e1;
+  --color-bg: #f3f2ef;
   --color-surface: #ffffff;
-  --color-surface-muted: #fbf7ee;
-  --color-surface-sunken: #efe3c4;
+  --color-surface-muted: #faf9f6;
+  --color-surface-sunken: #f3f2ef;
   /* Product photos are shot on white, so they sit on white. */
   --color-photo: #ffffff;
 
   /* Text */
-  --color-ink: #13235e;
-  --color-ink-soft: #24357a;
-  --color-muted: #4a5373;
-  --color-faint: #6a7290;
+  --color-ink: #16181d;
+  --color-ink-soft: #2a2d34;
+  --color-muted: #44474e;
+  --color-faint: #5c5f66;
 
   /* Lines */
-  --color-border: #eadfc4;
-  --color-border-strong: #d6c69c;
+  --color-border: #e4e1da;
+  --color-border-strong: #d6d3cc;
 
-  /* Brand: royal blue for actions and headings */
-  --color-accent: #1a3aa6;
-  --color-accent-hover: #122a7c;
-  --color-accent-ink: #1a3aa6;
-  --color-accent-soft: #e6ebfa;
-  --color-on-accent: #ffffff;
+  /* Brand: safety orange fills with ink text on them */
+  --color-accent: #f26a1b;
+  --color-accent-hover: #e05a0c;
+  /* Orange as text on light surfaces (5.4 : 1 on white). */
+  --color-accent-ink: #b8460b;
+  --color-accent-strong: #d9560f;
+  --color-accent-soft: #fff1e6;
+  --color-on-accent: #16181d;
 
-  /* Brand: caravan gold for bands, rules and badges (not for text) */
-  --color-gold: #e0aa1e;
-  --color-gold-hover: #cf9b12;
-  --color-gold-light: #efd27a;
-  --color-gold-tint: #fbf3dc;
-  --color-gold-ink: #6b5a2e;
-  --color-on-gold: #13235e;
+  /* The former gold roles, now the same orange family */
+  --color-gold: #f26a1b;
+  --color-gold-hover: #e05a0c;
+  --color-gold-light: #ffd8bd;
+  --color-gold-tint: #fff1e6;
+  --color-gold-ink: #8a3a0a;
+  --color-on-gold: #16181d;
 
-  /* Navy chips and selected states (filled with --color-ink) */
+  /* Ink chips and selected states (filled with --color-ink) */
   --color-on-dark: #ffffff;
-  --color-on-dark-muted: #c9d0ea;
-  --color-accent-on-dark: #efd27a;
+  --color-on-dark-muted: #c4c6cc;
+  --color-accent-on-dark: #ff9a5c;
 
   /* States */
   --color-success: #2b7a46;
@@ -54,9 +58,13 @@
   --color-warning: #8a5300;
   --color-warning-soft: #fdf0d9;
 
-  /* Type: Montserrat for headings, prices and labels (as in the logo tagline); Inter for reading */
-  --font-display: var(--font-montserrat), "Segoe UI", sans-serif;
-  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /*
+   * Type: Barlow Condensed for headings, prices, labels and buttons; IBM Plex
+   * Sans for reading. Barlow has no Cyrillic, so Plex follows it in the stack
+   * and takes any Cyrillic letters (product names typed in the ERP).
+   */
+  --font-display: var(--font-barlow), var(--font-plex), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-plex), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --text-2xs: 0.6875rem;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -71,7 +79,7 @@
   --weight-semibold: 600;
   --weight-bold: 700;
   --weight-heavy: 800;
-  --tracking-label: 0.06em;
+  --tracking-label: 0.05em;
 
   /* Spacing (4px grid) */
   --space-1: 4px;
@@ -86,28 +94,27 @@
   --space-16: 64px;
   --space-20: 80px;
 
-  /* Shape: soft cards, round swatches */
-  --radius-xs: 4px;
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 20px;
+  /* Shape: square blocks; only colour swatches stay round */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
   --radius-full: 999px;
 
-  /* Depth */
-  --shadow-sm: 0 1px 2px rgb(19 35 94 / 6%);
-  --shadow-md: 0 8px 22px rgb(19 35 94 / 9%);
-  --shadow-lg: 0 20px 50px rgb(19 35 94 / 18%);
+  /* Depth: flat blocks; shadows only for things that float (drawers, menus) */
+  --shadow-sm: 0 1px 2px rgb(22 24 29 / 6%);
+  --shadow-md: 0 8px 22px rgb(22 24 29 / 10%);
+  --shadow-lg: 0 20px 50px rgb(22 24 29 / 20%);
 
-  /* A thin gold rule: section marks, card tops, dividers. */
-  --rule: var(--color-gold);
-
-  /* The logo's dune: two gold waves, used along the bottom of the hero. */
-  --dune: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 70C300 10 620 10 900 55S1300 100 1440 40V120H0Z' fill='%23efd27a'/%3E%3Cpath d='M0 95C380 40 760 60 1040 85S1340 110 1440 80V120H0Z' fill='%23e0aa1e'/%3E%3C/svg%3E");
+  /* A thick orange rule: section marks, card tops, the header's bottom edge. */
+  --rule: var(--color-accent);
 
   /* Layout */
   --container: 1280px;
   --gutter: clamp(16px, 3vw, 32px);
   --header-height: 76px;
+  /* The phone bottom tab bar (hidden from 860px, where the header has it all). */
+  --mobile-nav-height: 64px;
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -115,12 +122,13 @@
 
   /* Stacking */
   --z-header: 50;
+  --z-mobile-nav: 60;
   --z-dropdown: 70;
   --z-dialog: 100;
 }
 
 @media (max-width: 859px) {
   :root {
-    --header-height: 62px;
+    --header-height: 60px;
   }
 }

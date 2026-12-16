@@ -57,7 +57,7 @@
   font-size: var(--text-3xl);
   font-weight: var(--weight-heavy);
   line-height: 1;
-  color: var(--color-accent);
+  color: var(--color-accent-ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -207,7 +207,7 @@
   font-family: var(--font-display);
   font-size: var(--text-lg);
   font-weight: var(--weight-bold);
-  color: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
 .planTotal {

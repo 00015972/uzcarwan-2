@@ -5,29 +5,30 @@ import { Container } from "@/components/ui/Container";
 import { CartButton } from "./CartButton";
 import styles from "./Header.module.css";
 import { Logo } from "./Logo";
-import { AccountLink, DepartmentsButton, SearchTrigger } from "./NavActions";
+import { AccountLink, CalculatorLink, DepartmentsButton, SearchTrigger } from "./NavActions";
 import { SearchBox } from "./SearchBox";
 
 /**
- * Sticky white bar. Desktop: logo, departments, the search field, account and
- * cart. Phones: menu, logo, a search button and the cart; the rest is in the
- * menu.
+ * White bar with a thick orange edge. Desktop: logo, the orange "Katalog"
+ * button, the search field, then calculator, account and cart. Phones: the
+ * logo and the search field on one line; the rest is in the bottom tab bar.
  */
 export function Header({ storeName }: { storeName: string }) {
   return (
     <header className={styles.header}>
       <Container className={styles.inner}>
-        <DepartmentsButton className={styles.departments} labelClassName={styles.departmentsLabel} />
         <Link href="/" className={styles.brand} aria-label={`${storeName}, bosh sahifa`}>
-          <Logo height={60} priority decorative className={styles.logo} />
+          <Logo height={56} priority decorative className={styles.logo} />
         </Link>
+        <DepartmentsButton className={styles.katalog} />
         <div className={styles.search}>
           <SearchBox />
         </div>
+        <SearchTrigger className={styles.searchButton} />
         <nav className={styles.actions} aria-label="Foydalanuvchi">
-          <SearchTrigger className={styles.searchButton} />
-          <AccountLink className={styles.account} />
-          <CartButton className={styles.cart} />
+          <CalculatorLink className={styles.action} />
+          <AccountLink className={styles.action} />
+          <CartButton className={styles.action} />
         </nav>
       </Container>
     </header>

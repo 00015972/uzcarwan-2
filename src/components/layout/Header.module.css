@@ -2,137 +2,115 @@
   position: sticky;
   top: 0;
   z-index: var(--z-header);
+  border-bottom: 3px solid var(--rule);
   background: var(--color-surface);
-  box-shadow: 0 1px 0 var(--color-border);
 }
 
 .inner {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-3);
   height: var(--header-height);
 }
 
 .brand {
   flex-shrink: 0;
-  margin-right: auto;
 }
 
 .logo {
   width: auto;
-  height: 46px;
+  height: 40px;
 }
 
-.departments {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 44px;
-  height: 44px;
-  margin-left: -10px;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-display);
-  font-size: 0.9375rem;
-  font-weight: var(--weight-bold);
-}
-
-.departmentsLabel {
-  display: none;
-}
-
-.search {
-  display: none;
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-}
-
+/* Phones: a field-shaped button that opens the search screen. */
 .searchButton {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
-}
-
-.account {
-  display: none;
-}
-
-.cart {
   display: flex;
+  flex: 1;
   align-items: center;
+  gap: 10px;
+  min-width: 0;
   height: 44px;
-  padding-inline: var(--space-4);
-  border-radius: var(--radius-sm);
-  background: var(--color-gold);
-  color: var(--color-on-gold);
-  font-family: var(--font-display);
+  padding-inline: 12px;
+  border: 1.5px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-faint);
   font-size: 0.9375rem;
-  font-weight: var(--weight-bold);
   white-space: nowrap;
-  transition: background var(--duration) var(--ease);
+  overflow: hidden;
 }
 
-.cart:hover {
-  background: var(--color-gold-hover);
+.searchButton svg {
+  flex: none;
+  color: var(--color-ink);
+}
+
+.katalog,
+.search,
+.actions {
+  display: none;
 }
 
 @media (min-width: 860px) {
   .inner {
     gap: var(--space-5);
   }
-  .brand {
-    order: -1;
-    margin-right: 0;
-  }
   .logo {
-    height: 60px;
+    height: 56px;
   }
-  .departments {
-    width: auto;
-    height: 48px;
-    margin-left: 0;
+  .searchButton {
+    display: none;
+  }
+  .katalog {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
     padding-inline: 18px;
-    background: var(--color-gold-tint);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    transition: background var(--duration) var(--ease);
   }
-  .departments:hover {
-    background: var(--color-gold-light);
-  }
-  .departmentsLabel {
-    display: inline;
+  .katalog:hover,
+  .katalog[aria-expanded="true"] {
+    background: var(--color-accent-hover);
   }
   .search {
     display: block;
     flex: 1;
     min-width: 0;
   }
-  .searchButton {
-    display: none;
-  }
-  .account {
+  .actions {
     display: flex;
+    align-items: stretch;
+    gap: var(--space-1);
+  }
+  .action {
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    max-width: 180px;
-    height: 48px;
-    padding-inline: 14px;
-    border-radius: var(--radius-sm);
+    justify-content: center;
+    gap: 2px;
+    min-width: 72px;
+    height: 56px;
+    padding-inline: var(--space-2);
+    color: var(--color-ink);
     font-family: var(--font-display);
-    font-size: 0.9375rem;
+    font-size: 0.8125rem;
     font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    box-shadow: inset 0 -3px 0 transparent;
+    transition: color var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
   }
-  .account:hover,
-  .account[aria-current="page"] {
-    color: var(--color-accent);
-    background: var(--color-accent-soft);
-  }
-  .cart {
-    height: 48px;
-    padding-inline: var(--space-5);
+  .action:hover,
+  .action[aria-current="page"] {
+    color: var(--color-accent-ink);
+    box-shadow: inset 0 -3px 0 var(--color-accent);
   }
 }

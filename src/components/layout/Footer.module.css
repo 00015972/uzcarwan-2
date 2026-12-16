@@ -1,23 +1,15 @@
 .footer {
   margin-top: var(--space-16);
-  background: var(--color-surface-sunken);
+  border-top: 3px solid var(--rule);
+  background: var(--color-surface);
   color: var(--color-muted);
   font-size: 0.9375rem;
-}
-
-/* The logo's dune, rising out of the page into the footer. */
-.tape {
-  height: 48px;
-  margin-top: -1px;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 40C360 0 760 10 1080 35S1380 55 1440 30V60H0Z' fill='%23efe3c4'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat,
-    var(--color-bg);
 }
 
 .grid {
   display: grid;
   gap: var(--space-8);
-  padding-block: var(--space-6) var(--space-8);
+  padding-block: var(--space-10) var(--space-8);
 }
 
 .name {
@@ -26,7 +18,7 @@
 
 .name img {
   width: auto;
-  height: 96px;
+  height: 90px;
 }
 
 .text {
@@ -44,7 +36,7 @@
   font-family: var(--font-display);
   font-size: var(--text-xl);
   font-weight: var(--weight-heavy);
-  color: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
 .muted {
@@ -54,8 +46,10 @@
 .heading {
   margin-bottom: var(--space-4);
   font-family: var(--font-display);
-  font-size: var(--text-md);
+  font-size: 1.125rem;
   font-weight: var(--weight-heavy);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
   color: var(--color-ink);
 }
 
@@ -66,11 +60,11 @@
 }
 
 .links a {
-  color: var(--color-accent);
+  color: var(--color-ink);
 }
 
 .links a:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-ink);
   text-decoration: underline;
 }
 
@@ -85,10 +79,11 @@
 }
 
 .departments a {
-  color: var(--color-accent);
+  color: var(--color-ink);
 }
 
 .departments a:hover {
+  color: var(--color-accent-ink);
   text-decoration: underline;
 }
 
@@ -96,15 +91,16 @@
   max-width: 34ch;
 }
 
+/* On phones the bottom tab bar covers the last 64px, so the footer ends above it. */
 .bottom {
-  padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom));
+  padding-bottom: calc(var(--space-5) + var(--mobile-nav-height) + env(safe-area-inset-bottom));
   font-size: var(--text-xs);
 }
 
 .bottom span {
   display: block;
   padding-top: var(--space-5);
-  border-top: 1px solid var(--color-border-strong);
+  border-top: 1px solid var(--color-border);
 }
 
 @media (min-width: 768px) {
@@ -115,6 +111,9 @@
     grid-auto-columns: 1fr;
     gap: var(--space-12);
   }
+}
+
+@media (min-width: 860px) {
   .bottom {
     padding-bottom: var(--space-5);
   }

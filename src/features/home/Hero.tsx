@@ -1,44 +1,65 @@
-import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 import { Logo } from "@/components/layout/Logo";
+import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { fmtNumber } from "@/lib/storefront/currency";
+import { BRAND } from "@/config/store";
 
 import styles from "./Hero.module.css";
-import { HeroSearch } from "./HeroSearch";
-
-/** What people ask for most, as one-tap searches. */
-const ASKED = ["Gipsokarton", "Samorez", "Kafel kley", "Kabel", "Pena", "Elektrod"];
 
 /**
- * The store introduction on sand, in the "Karvon" look: copy on the left,
- * the big UZCARWAN logo on the right, and the logo's gold dune along the
- * bottom, which runs into the gold department band. On phones the header
- * already shows the logo, and the search field takes its place.
+ * The store introduction on white: the headline, two buttons, and the
+ * UZCARWAN 2 banner on the right (on top on phones). Under it, a strip of
+ * four short facts.
  */
-export function Hero({ total, dune }: { total: number; dune: boolean }) {
+export function Hero({ departments }: { departments: number }) {
+  const facts = [
+    ...(departments > 0 ? [{ label: "Bo‘limlar", value: `${departments} ta` }] : []),
+    { label: "Narxlar", value: "So‘mda" },
+    { label: "Yetkazish", value: "Manzilgacha" },
+    { label: "To‘lov", value: "Naqd yoki karta" },
+  ];
+
   return (
-    <section className={styles.hero}>
+    <section className={styles.hero} aria-labelledby="hero-title">
       <Container className={styles.inner}>
-        <div className={styles.copy}>
-          <h1 className={styles.title}>
-            Qurilish mollari karvoni <span>uyingiz eshigigacha</span>
-          </h1>
-          {total > 0 && <p className={styles.lead}>Mixdan gipsokartongacha, bo‘yoqdan kabelgacha: {fmtNumber(total)} xil mahsulot.</p>}
-          <HeroSearch className={styles.search} />
-          <ul className={styles.asked}>
-            {ASKED.map((word) => (
-              <li key={word}>
-                <Link href={`/catalog?q=${encodeURIComponent(word.toLowerCase())}`}>{word}</Link>
-              </li>
-            ))}
-          </ul>
+        <div className={styles.banner}>
+          <Logo height={300} priority className={styles.logo} />
         </div>
-        <div className={styles.art}>
-          <Logo height={230} blend priority className={styles.logo} />
+        <div className={styles.copy}>
+          <p className={styles.kicker}>
+            <span className={styles.bar} aria-hidden />
+            {BRAND.name} · qurilish va xo‘jalik mollari
+          </p>
+          <h1 className={styles.title} id="hero-title">
+            Barcha qurilish va xo‘jalik mollari <span>bir joyda</span>
+          </h1>
+          <p className={styles.lead}>
+            Mixdan gipsokartongacha, kabeldan bo‘yoqqacha. Narx va qoldiq do‘kon omboridan olinadi, buyurtma uyingizgacha keladi.
+          </p>
+          <div className={styles.buttons}>
+            <ButtonLink href="/catalog" size="lg" className={styles.button}>
+              Katalog
+              <ArrowRight size={20} strokeWidth={2.4} aria-hidden />
+            </ButtonLink>
+            <ButtonLink href="/calculator" size="lg" variant="secondary" className={styles.button}>
+              Hisoblash
+            </ButtonLink>
+          </div>
         </div>
       </Container>
-      {dune && <div className={styles.dune} aria-hidden />}
+      <div className={styles.strip}>
+        <Container>
+          <dl className={styles.facts} style={{ "--facts": facts.length } as React.CSSProperties}>
+            {facts.map((f) => (
+              <div key={f.label} className={styles.fact}>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </div>
     </section>
   );
 }

@@ -19,7 +19,7 @@
 }
 
 .text:hover .name {
-  color: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
 .meta {
@@ -32,7 +32,7 @@
 .meta strong {
   font-weight: var(--weight-bold);
   font-variant-numeric: tabular-nums;
-  color: var(--color-accent);
+  color: var(--color-ink);
 }
 
 .out::before {
@@ -51,7 +51,7 @@
 
 .add {
   background: var(--color-gold-tint);
-  color: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
 .add:hover {

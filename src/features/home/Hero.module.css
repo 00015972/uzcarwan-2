@@ -1,121 +1,172 @@
 .hero {
-  position: relative;
-  overflow: hidden;
+  background: var(--color-surface);
 }
 
 .inner {
   display: flex;
-  align-items: center;
-  gap: var(--space-12);
-  padding-block: 26px 14px;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-block: var(--space-4) var(--space-8);
 }
 
-.copy {
-  flex: 1 1 660px;
-  min-width: 0;
-}
-
-.title {
-  font-family: var(--font-display);
-  font-size: clamp(1.8rem, 1.1rem + 2.9vw, 3.375rem);
-  font-weight: var(--weight-heavy);
-  line-height: 1.08;
-  letter-spacing: -0.015em;
-  color: var(--color-accent);
-}
-
-.title span {
-  color: var(--color-ink);
-}
-
-.lead {
-  display: none;
-  margin-top: 18px;
-  font-size: 1.1875rem;
-  color: var(--color-muted);
-}
-
-.search {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  height: 56px;
-  margin-top: 18px;
-  padding-inline: var(--space-4);
-  border: 2px solid var(--color-accent);
-  border-radius: 12px;
-  background: var(--color-surface);
-  color: var(--color-muted);
-  text-align: left;
-}
-
-.search svg {
-  color: var(--color-ink);
-}
-
-.asked {
-  display: none;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: 26px;
-}
-
-.asked a {
-  display: flex;
-  align-items: center;
-  height: 44px;
-  padding-inline: var(--space-4);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-sunken);
-  font-size: 0.9375rem;
-  font-weight: var(--weight-semibold);
-  transition: background var(--duration) var(--ease);
-}
-
-.asked a:hover {
-  background: var(--color-gold-light);
-}
-
-/* Multiplied over the sand, so nothing here may make a layer of its own. */
-.art {
-  display: none;
-  flex: 0 1 480px;
-  min-width: 0;
+/* Phones: the banner runs edge to edge, above the headline. */
+.banner {
+  margin-inline: calc(-1 * var(--gutter));
 }
 
 .logo {
+  display: block;
   width: 100%;
   height: auto;
 }
 
-.dune {
-  height: 62px;
-  margin-bottom: -2px;
-  background: var(--dune) bottom / 100% 100% no-repeat;
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+.bar {
+  flex: none;
+  width: 22px;
+  height: 6px;
+  background: var(--color-accent);
+}
+
+.title {
+  margin-top: var(--space-3);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.2rem + 4.6vw, 4.75rem);
+  font-weight: var(--weight-heavy);
+  line-height: 0.95;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.title span {
+  color: var(--color-accent-strong);
+}
+
+.lead {
+  max-width: 52ch;
+  margin-top: var(--space-4);
+  font-size: 1rem;
+  color: var(--color-muted);
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.button {
+  height: 48px;
+  padding-inline: var(--space-3);
+}
+
+.strip {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.fact {
+  padding: 14px var(--space-4) 14px 0;
+}
+
+.fact:nth-child(n + 3) {
+  border-top: 1px solid var(--color-border);
+}
+
+.fact:nth-child(2n) {
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--color-border);
+}
+
+.fact dt {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+.fact dd {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: var(--weight-heavy);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+@media (min-width: 560px) {
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .button {
+    height: 52px;
+    padding-inline: var(--space-6);
+  }
 }
 
 @media (min-width: 860px) {
   .inner {
-    padding-block: 44px 20px;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-10);
+    padding-block: var(--space-12);
   }
-  .title span {
-    display: block;
+  .copy {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .banner {
+    order: 1;
+    flex: 0 1 46%;
+    margin-inline: 0;
+  }
+  .kicker {
+    font-size: 0.8125rem;
+  }
+  .title {
+    margin-top: var(--space-4);
   }
   .lead {
-    display: block;
+    margin-top: var(--space-5);
+    font-size: 1.125rem;
   }
-  /* The header has the field from here up. */
-  .search {
-    display: none;
+  .buttons {
+    margin-top: var(--space-8);
   }
-  .asked {
-    display: flex;
+  .facts {
+    grid-template-columns: repeat(var(--facts), 1fr);
   }
-  .art {
-    display: block;
+  .fact,
+  .fact:nth-child(2n) {
+    padding: 18px var(--space-6);
+    border-top: 0;
+    border-left: 1px solid var(--color-border);
   }
-  .dune {
-    height: 104px;
+  .fact:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .fact dd {
+    font-size: 1.625rem;
   }
 }
